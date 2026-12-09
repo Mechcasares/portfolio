@@ -1,14 +1,3 @@
-/* Ephesis (SIL OFL), self hosted: a thin, loose signature hand. It runs small, so it is
-   scaled up, and declared for every weight so bold is never faked. */
-@font-face {
-  font-family: "Hand";
-  src: url("/fonts/ephesis.woff2") format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  size-adjust: 150%;
-}
-
 /* ─────────────────────────────────────────────────────────────
    Tokens
    ───────────────────────────────────────────────────────────── */
@@ -43,13 +32,14 @@
   --pencil: #57544d;
   --accent: var(--pen);
 
-  --font-sans: "Inter Tight Variable", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
-  /* Inter Tight for text and UI, Newsreader for headlines, Nanum Pen Script for the hand. */
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* Two families, like Mailchimp: a soft serif (Fraunces, standing in for Means) and a plain sans (Inter, for Graphik). */
   /* Labels in small serif capitals, a quiet partner for the signature hand */
-  --font-label: "Newsreader Variable", Georgia, serif;
+  --font-label: var(--font-sans);
   /* Headlines: a sturdy serif, so the hand and the type feel like one page. */
-  --font-serif: "Newsreader Variable", Georgia, serif;
-  --font-hand: "Hand", "Bradley Hand", cursive;
+  --font-serif: "Fraunces Variable", Georgia, serif;
+  /* Notes and annotations use the serif in italic: no third family. */
+  --font-hand: var(--font-serif);
 
   --gutter: 16px;
   --max: 1440px;
@@ -1796,7 +1786,6 @@ body::before {
 .tangle-hand { stroke: var(--ink); }
 /* The signature hand has long descenders: give it room in the title */
 .hero-title { line-height: 1.04; }
-.hero-title .word--hand { transform: rotate(-2deg) translateY(-0.1em); }
 .tangle { margin-bottom: clamp(40px, 7vw, 110px); }
 
 /* Four sticky note colors, straight from the palette */
@@ -1807,6 +1796,45 @@ body::before {
 .ch.ch--now { background-color: #fffaf3; }
 
 /* The signature hand gets a monoline body, closer to a felt pen than a hairline */
-.word--hand, .ch-name, .ch-adds, .note, .hand-inline, .about-title { -webkit-text-stroke: 0.025em currentColor; }
-.hero-title .word--hand { -webkit-text-stroke: 0.018em currentColor; }
 .ch-era { font-family: var(--font-label); font-weight: 500; letter-spacing: 0.06em; }
+
+/* ─────────────────────────────────────────────────────────────
+   Mailchimp-style pairing: soft serif headlines, plain sans text,
+   one yellow underline as the only highlight.
+   ───────────────────────────────────────────────────────────── */
+:root { --hl-yellow: #fbd94a; }
+.hero-title, .story-title, .contact-mail, .cs-title, .cs-quote, .cs-next-title, .stat-value, .now-title,
+.obvious-text h3, .process-step h3, .brief2-value, .shipped li {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  letter-spacing: -0.015em;
+}
+.hero-title { letter-spacing: -0.025em; line-height: 1.02; }
+.word--hand {
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 1em;
+  color: var(--ink);
+  transform: none;
+  padding: 0;
+  text-decoration: none;
+  background: linear-gradient(var(--hl-yellow), var(--hl-yellow)) 0 88% / 100% 0.09em no-repeat;
+}
+.ch-name, .ch-adds, .note, .hand-inline, .about-title, .about-hi, .cs-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  -webkit-text-stroke: 0;
+}
+.kw, .kw--pink, .kw--mint, .kw--sky {
+  --hl: none;
+  background: linear-gradient(var(--hl-yellow), var(--hl-yellow)) 0 92% / 100% 0.22em no-repeat;
+  padding: 0;
+  margin: 0;
+  font-weight: 560;
+}
+.mono { font-family: var(--font-sans); letter-spacing: 0.08em; font-weight: 500; }
+.ch-era { font-family: var(--font-sans); font-weight: 600; }
+.ch-name, .ch-adds, .note, .hand-inline, .about-title, .about-hi, .cs-quote { font-weight: 450; }

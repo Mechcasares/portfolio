@@ -36,19 +36,11 @@ export function Tangle({ delay = 0.9 }: { delay?: number }) {
 
   return (
     <svg className="tangle" viewBox="0 0 1000 84" aria-hidden="true">
-      <defs>
-        <linearGradient id="tangle-ink" x1="0" x2="1000" y1="0" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#fd8804" />
-          <stop offset="0.3" stopColor="#e13e07" />
-          <stop offset="0.62" stopColor="#ec97ae" />
-          <stop offset="1" stopColor="#454b95" />
-        </linearGradient>
-      </defs>
       <motion.path
         d={d}
         fill="none"
-        stroke="url(#tangle-ink)"
-        strokeWidth={4}
+        stroke="var(--ink)"
+        strokeWidth={3}
         strokeLinecap="round"
         strokeLinejoin="round"
         initial={{ pathLength: 0 }}

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/inter-tight";
-import "@fontsource-variable/newsreader/standard.css";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/fraunces/full.css";
+import "@fontsource-variable/fraunces/full-italic.css";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { MotionProvider } from "@/components/motion";
