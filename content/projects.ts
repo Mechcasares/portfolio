@@ -88,7 +88,7 @@ export const projects: Project[] = [
     layout: "feature",
     note: "20k+ users, $10M+ a month",
     roleDetail: "Designed the product end to end. Built the design system with a founder",
-    complexity: "Crypto rules nobody wants to learn, on three platforms",
+    complexity: "A lot of crypto rules, on three platforms",
     approach: "Step by step flows, banking patterns people know and one design system",
     scope: ["End to end product design", "Design system (co led)", "Brand to product identity", "Mobile, desktop and web"],
     outcomes: [
@@ -137,7 +137,7 @@ export const projects: Project[] = [
         lead: "For most people, crypto still feels too technical.",
         mark: "too technical",
         body: [
-          "Wallets, networks, conversions and fees are **rules nobody wants to learn**. Sending an invoice or getting paid had to feel **easy and safe**, because it’s real money.",
+          "Wallets, networks, conversions and fees come with **a lot of rules to learn**. Sending an invoice or getting paid had to feel **easy and safe**, because it’s real money.",
         ],
       },
       {
@@ -162,7 +162,7 @@ export const projects: Project[] = [
             items: [
               {
                 title: "Guided flows",
-                body: "Invoices, payments and currency conversion split into small steps, so nobody had to make a **technical decision** they weren’t ready for.",
+                body: "I split invoices, payments and currency conversion into small steps, so people only made **one simple choice** at a time.",
               },
               {
                 title: "Money at a glance",
@@ -182,7 +182,7 @@ export const projects: Project[] = [
         lead: "Familiar patterns for a new kind of money.",
         body: [
           "Invoices, activity, buy, sell, deposit, withdraw and swap share **one structure**. The balance is always on screen. Confirmations say exactly **what you sent, to who and how much**.",
-          "I led the **design system** with one of the founders. We turned the brandbook into layouts, hierarchy and UI patterns that help people get things done.",
+          "I led the **design system** with one of the founders. We turned the brandbook into layouts and screens that help people get things done.",
         ],
         blocks: [
           {
@@ -298,7 +298,7 @@ export const projects: Project[] = [
         lead: "When the tool didn’t fit, teams stopped using it.",
         mark: "stopped using it",
         body: [
-          "Users and the team kept raising the same issue. Hybrid schedules created problems **the product couldn’t handle yet**. **Adoption stalled.**",
+          "Users and the team kept raising the same issue. Hybrid schedules created new needs **the product had to catch up with**. **Adoption stalled.**",
         ],
       },
       {
@@ -332,10 +332,10 @@ export const projects: Project[] = [
       {
         id: "design",
         title: "Design",
-        lead: "Features stopped getting stuck in handoff.",
-        mark: "stuck in handoff",
+        lead: "Features moved from design to code faster.",
+        mark: "design to code faster",
         body: [
-          "I also pushed for better **collaboration and documentation** between design and engineering, so features **shipped faster** with fewer questions back and forth.",
+          "I also pushed for better **collaboration and documentation** between design and engineering, so engineers had answers before they asked and features **shipped faster**.",
         ],
       },
       {

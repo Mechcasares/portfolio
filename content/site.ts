@@ -33,8 +33,8 @@ export const site = {
   },
 
   obvious: {
-    title: "Usability isn’t only about screens.",
-    body: "A door you find without looking. A sign you read once. Good design works **without making you think**.",
+    title: "Usability happens off screen too.",
+    body: "A door you find without looking. A sign you read once. Good design works **before you think about it**.",
     items: [
       { key: "door", label: "A door you find without looking" },
       { key: "sign", label: "A sign you read once" },
@@ -44,11 +44,11 @@ export const site = {
   },
 
   process: [
-    { title: "Complex", body: "Start with the mess: **too many rules** and too many opinions." },
+    { title: "Complex", body: "Start with the mess: **lots of rules** and lots of opinions." },
     { title: "Structure", body: "Find the **order** underneath. This part takes the longest." },
-    { title: "Communicate", body: "Tell it like a story, with a **clear hierarchy**." },
-    { title: "Simplify", body: "Cut what doesn’t help. Build it **with engineers**." },
-    { title: "Obvious", body: "Ship something people **use without thinking**." },
+    { title: "Communicate", body: "Tell it like a story, with **the important part first**." },
+    { title: "Simplify", body: "Keep only what helps. Build it **with engineers**." },
+    { title: "Obvious", body: "Ship something people **just get**." },
   ],
 
   about: {

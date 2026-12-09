@@ -11,7 +11,7 @@ export function Obvious() {
     <section className="section container obvious" aria-labelledby="obvious-title">
       <div className="section-head">
         <h2 id="obvious-title">Good design feels obvious</h2>
-        <span className="mono muted">Not only on screens</span>
+        <span className="mono muted">On screen and off</span>
       </div>
       <div className="obvious-grid">
         <Reveal className="obvious-text">
