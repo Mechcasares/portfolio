@@ -1851,3 +1851,15 @@ body::before {
 .process-shot img { filter: sepia(0.18) saturate(0.7) brightness(1.07); }
 .process-shot::after { content: ""; position: absolute; inset: 0; background: #f3e6d2; mix-blend-mode: multiply; opacity: 0.22; pointer-events: none; }
 .process .pencil { color: #4d463c; }
+
+/* ─────────────────────────────────────────────────────────────
+   Restraint: yellow is the one color. Ink for everything else.
+   Flat paper, no gradients on notes.
+   ───────────────────────────────────────────────────────────── */
+:root { --pen: #141413; --oxblood: #141413; }
+.ch, .ch:nth-child(n) { background-color: var(--note-yellow); background-image: none; }
+.ch.ch--now { background-color: #fffaf1; }
+.contact { background-color: var(--note-yellow); --ink-2: #2b2a26; --muted: #4a4740; --faint: #6b675d; --line: rgba(20, 20, 19, 0.2); }
+.hero-role .dot, .process-chrome i:first-child { background: var(--warm); }
+.process-edge { background: var(--ink); }
+.ch--now .circled-svg, .circled-svg { color: var(--warm); }
