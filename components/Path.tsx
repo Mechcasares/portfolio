@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import { site } from "@/content/site";
 import { FreehandIcon } from "./FreehandIcon";
+import { Circled } from "./hand";
 
 export function Path() {
   const { path, sum } = site.about;
@@ -20,18 +21,15 @@ export function Path() {
           <motion.li
             key={c.stage}
             className={`ch${c.now ? " ch--now" : ""}`}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: -14, scale: 1.08 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ type: "spring", stiffness: 240, damping: 20, delay: i * 0.1 }}
           >
-            <span className="ch-node" aria-hidden="true" />
-            <FreehandIcon name={c.art} className="ch-art" delay={0.2 + i * 0.08} />
+            <span className="ch-tape" aria-hidden="true" />
             <span className="ch-era">{c.era}</span>
-            <h4 className="ch-name">
-              {c.stage}
-              {c.now && <span className="ch-now">now</span>}
-            </h4>
+            <h4 className="ch-name">{c.now ? <Circled seed={11} delay={0.6}>{c.stage}</Circled> : c.stage}</h4>
+            <FreehandIcon name={c.art} className="ch-art" delay={0.2 + i * 0.08} />
             <p className="ch-body">{c.body}</p>
             <span className="ch-adds">+ {c.adds}</span>
           </motion.li>
