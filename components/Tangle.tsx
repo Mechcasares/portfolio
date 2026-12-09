@@ -19,12 +19,9 @@ function tanglePath(a: number) {
   return `M${pts.join(" L")} C ${endX + 120} 44, ${endX + 360} 38, ${(990 + pull).toFixed(1)} 41`;
 }
 
-// Drawn around its grip: the thread ends inside the curled finger at (0, 0).
+// Drawn around its grip: the index curls into a loop at (0, 4) and the thread ends inside it.
 const HAND =
-  "M-13 96 L-13 72 C-24 64 -30 46 -24 30 C-20 20 -14 14 -9 10 C-14 2 -10 -9 0 -9 C10 -9 13 2 8 9 C4 15 -4 15 -7 10 " +
-  "M7 13 C8 2 11 -8 17 -7 C23 -6 22 6 18 22 " +
-  "M20 20 C23 8 27 2 32 4 C37 6 34 18 28 32 " +
-  "M30 33 C34 26 39 24 42 27 C45 31 40 42 32 52 C27 60 22 66 15 71 L15 96";
+  "M-10 112 L-10 84 C-22 76 -27 58 -22 42 C-19 32 -14 25 -9 20 C-15 13 -14 -4 -4 -7 C6 -10 13 -2 12 6 C11 14 3 17 -3 14 M8 15 C6 -2 11 -21 19 -23 C27 -24 30 -8 24 20 M23 22 C25 5 31 -10 37 -10 C44 -10 44 6 34 30 M33 33 C38 19 45 11 50 13 C56 16 52 30 41 44 C37 56 31 66 25 76 L25 112";
 
 export function Tangle({ delay = 0.9 }: { delay?: number }) {
   const reduce = useReducedMotion();
@@ -47,7 +44,7 @@ export function Tangle({ delay = 0.9 }: { delay?: number }) {
         animate={{ pathLength: 1 }}
         transition={{ duration: 2.2, ease: [0.45, 0, 0.2, 1], delay }}
       />
-      <motion.g style={{ x: handX, y: 41, rotate: handR, scale: 1.15, originX: "0px", originY: "0px" }}>
+      <motion.g style={{ x: handX, y: 37, rotate: handR, scale: 1.15, originX: "0px", originY: "0px" }}>
         <motion.path
           className="tangle-hand"
           d={HAND}
