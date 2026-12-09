@@ -195,7 +195,7 @@ export function Process() {
 }
 
 function Step({ index, active, title, body }: { index: number; active: MotionValue<number>; title: string; body: string }) {
-  const opacity = useTransform(active, [index - 1, index - 0.4, index, index + 0.6, index + 1], [0.28, 0.28, 1, 1, 0.28]);
+  const opacity = useTransform(active, [index - 1, index - 0.4, index, index + 0.6, index + 1], [0.82, 0.82, 1, 1, 0.82]);
   const x = useTransform(active, [index - 0.5, index, index + 1], [0, 6, 0]);
   return (
     <motion.li className="process-step" style={{ opacity, x }}>

@@ -34,7 +34,7 @@ export function About() {
           <Reveal className="about-more">
             <span>{site.about.more}</span>
             <a href={site.links[0].href} target="_blank" rel="noreferrer" className="story-cta">
-              <span className="label">LinkedIn</span> <span className="arrow" aria-hidden="true">→</span>
+              <span className="label">LinkedIn</span> <span className="arrow" aria-hidden="true">→</span><span className="sr-only"> (opens in a new tab)</span>
             </a>
           </Reveal>
         </div>
@@ -64,7 +64,7 @@ export function Contact() {
           <span>© {new Date().getFullYear()} {site.fullName}</span>
           <div className="footer-links">
             {site.links.map((l) => (
-              <a key={l.label} href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>
+              <a key={l.label} href={l.href} target="_blank" rel="noreferrer">{l.label} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
             ))}
           </div>
           <a href="#top">Back to top ↑</a>

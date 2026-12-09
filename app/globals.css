@@ -872,7 +872,7 @@ ul, ol { list-style: none; }
   flex-direction: column;
   gap: 8px;
 }
-.cs-list h4 { font-size: 17px; font-weight: 540; letter-spacing: -0.02em; }
+.cs-list h3 { font-size: 17px; font-weight: 540; letter-spacing: -0.02em; }
 .cs-list p { font-size: 15px; color: var(--muted); }
 
 .cs-quote {
@@ -2071,3 +2071,6 @@ body::before { opacity: 0.5; background-size: cover; filter: grayscale(1); }
   .hero-role .dot { display: inline-block; margin-right: 8px; vertical-align: 0.12em; }
   .hero-role-sep { margin: 0 6px; }
 }
+
+/* Accessibility: every text color passes WCAG AA (4.5:1) on paper */
+:root { --muted: #57554f; --faint: #6c6963; }

@@ -110,7 +110,7 @@ export const projects: Project[] = [
         { label: "Settle Network", href: "https://www.settlenetwork.com/" },
       ],
     },
-    cover: { src: ping("cover.png"), alt: "Ping brand and product overview", width: 1920, height: 1080, fit: "contain" },
+    cover: { src: ping("cover.png"), alt: "Ping overview: mission, key metrics, logo, typography, colors and the mobile wallet", width: 1920, height: 1080, fit: "contain" },
     sections: [
       {
         id: "context",
@@ -124,7 +124,7 @@ export const projects: Project[] = [
         blocks: [
           {
             kind: "image",
-            image: { src: ping("wallets-dashboard.png"), alt: "Ping wallets dashboard", width: 883, height: 568, fit: "contain" },
+            image: { src: ping("wallets-dashboard.png"), alt: "Ping wallets screen with the total balance and a list of regular and stablecoin wallets", width: 883, height: 568, fit: "contain" },
             caption: "regular money + stablecoins in one view",
             placement: "inset-right",
             tape: true,
@@ -187,18 +187,18 @@ export const projects: Project[] = [
         blocks: [
           {
             kind: "image",
-            image: { src: ping("invoice-sent-clean.png"), alt: "Ping invoice sent confirmation", width: 924, height: 704, fit: "contain" },
+            image: { src: ping("invoice-sent-clean.png"), alt: "Ping confirmation screen saying the invoice was sent, with the invoice number, client email and amount", width: 924, height: 704, fit: "contain" },
             caption: "what you sent, to who and how much",
           },
           {
             kind: "image",
-            image: { src: ping("brand-hero.png"), alt: "Ping brand hero", width: 1216, height: 516 },
+            image: { src: ping("brand-hero.png"), alt: "Ping brand banner with the logo", width: 1216, height: 516 },
           },
           {
             kind: "gallery",
             images: [
-              { src: ping("icon-sheet.webp"), alt: "Ping icon sheet", width: 962, height: 1038 },
-              { src: ping("color-palette.webp"), alt: "Ping color palette", width: 1236, height: 1241 },
+              { src: ping("icon-sheet.webp"), alt: "The Ping icon set", width: 962, height: 1038 },
+              { src: ping("color-palette.webp"), alt: "The Ping color palette", width: 1236, height: 1241 },
             ],
             caption: "icons and colors live in the system",
           },
@@ -223,8 +223,8 @@ export const projects: Project[] = [
           },
           {
             kind: "composite",
-            main: { src: ping("wallets-dashboard.png"), alt: "Ping desktop wallets", width: 883, height: 568 },
-            overlay: { src: ping("mobile-wallet.png"), alt: "Ping mobile wallet", width: 375, height: 740 },
+            main: { src: ping("wallets-dashboard.png"), alt: "Ping wallets screen on desktop", width: 883, height: 568 },
+            overlay: { src: ping("mobile-wallet.png"), alt: "Ping wallet on a phone, showing the balance", width: 375, height: 740 },
             caption: "same system on desktop and mobile",
           },
           {
@@ -271,7 +271,7 @@ export const projects: Project[] = [
         { label: "Eden products", href: "https://www.edenworkplace.com/products" },
       ],
     },
-    cover: { src: eden("cover.png"), alt: "Eden brand and product overview", width: 1920, height: 1080, fit: "contain" },
+    cover: { src: eden("cover.png"), alt: "Eden overview: mission, office tools, logo, typography, colors and the workplace app home", width: 1920, height: 1080, fit: "contain" },
     sections: [
       {
         id: "context",
@@ -285,7 +285,7 @@ export const projects: Project[] = [
         blocks: [
           {
             kind: "image",
-            image: { src: eden("home-dashboard.png"), alt: "Eden home dashboard on desktop and mobile", width: 814, height: 740, fit: "contain" },
+            image: { src: eden("home-dashboard.png"), alt: "Eden home screen on desktop and mobile, with today’s desks, rooms, visitors and tickets", width: 814, height: 740, fit: "contain" },
             caption: "today at a glance: desks, rooms, visitors, tickets",
             placement: "inset-left",
             tape: true,
@@ -313,8 +313,8 @@ export const projects: Project[] = [
           {
             kind: "gallery",
             images: [
-              { src: eden("room-reservation.png"), alt: "Eden room reservation", width: 452, height: 512, fit: "contain" },
-              { src: eden("visitor-management.png"), alt: "Eden visitor management", width: 592, height: 478, fit: "contain" },
+              { src: eden("room-reservation.png"), alt: "Eden room booking flow", width: 452, height: 512, fit: "contain" },
+              { src: eden("visitor-management.png"), alt: "Eden visitor check in screen", width: 592, height: 478, fit: "contain" },
             ],
             caption: "one flow for each task",
           },
@@ -350,9 +350,9 @@ export const projects: Project[] = [
           {
             kind: "gallery",
             images: [
-              { src: eden("internal-ticketing.png"), alt: "Eden internal ticketing", width: 656, height: 491, fit: "contain" },
-              { src: eden("desk-booking.png"), alt: "Eden desk booking", width: 560, height: 520, fit: "contain" },
-              { src: eden("deliveries.png"), alt: "Eden deliveries", width: 518, height: 520, fit: "contain" },
+              { src: eden("internal-ticketing.png"), alt: "Eden internal ticketing screen", width: 656, height: 491, fit: "contain" },
+              { src: eden("desk-booking.png"), alt: "Eden desk booking screen", width: 560, height: 520, fit: "contain" },
+              { src: eden("deliveries.png"), alt: "Eden deliveries screen", width: 518, height: 520, fit: "contain" },
             ],
           },
         ],

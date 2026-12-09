@@ -120,7 +120,7 @@ function BlockView({ block, index }: { block: Block; index: number }) {
         <ul className="cs-list">
           {block.items.map((it, i) => (
             <Reveal key={it.title} as="li" delay={i * 0.08}>
-              <h4>{it.title}</h4>
+              <h3>{it.title}</h3>
               <p><Rich text={it.body} /></p>
             </Reveal>
           ))}
@@ -260,7 +260,7 @@ export function CaseStudy({ project }: { project: Project }) {
             <ul>
               {project.about.sources.map((src) => (
                 <li key={src.href}>
-                  <a href={src.href} target="_blank" rel="noreferrer">{src.label} ↗</a>
+                  <a href={src.href} target="_blank" rel="noreferrer">{src.label} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
                 </li>
               ))}
             </ul>

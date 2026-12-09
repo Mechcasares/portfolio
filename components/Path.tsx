@@ -16,7 +16,7 @@ export function Path() {
         </p>
       </div>
 
-      <ol className="chapters">
+      <ol className="chapters" tabIndex={0} aria-label="How I got here, from my first job to today">
         {path.map((c, i) => (
           <motion.li
             key={c.stage}
@@ -28,7 +28,7 @@ export function Path() {
           >
             <span className="ch-tape" aria-hidden="true" />
             <span className="ch-era">{c.era}</span>
-            <h4 className="ch-name">{c.now ? <Circled seed={11} delay={0.6}>{c.stage}</Circled> : c.stage}</h4>
+            <h3 className="ch-name">{c.now ? <Circled seed={11} delay={0.6}>{c.stage}</Circled> : c.stage}</h3>
             <DoodleIcon name={c.art} className="ch-art" delay={0.2 + i * 0.08} />
             <p className="ch-body">{c.body}</p>
             <span className="ch-adds">+ {c.adds}</span>

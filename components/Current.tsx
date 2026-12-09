@@ -29,7 +29,7 @@ export function Current() {
       </dl>
       <p className="now-foot">
         Happy to walk you through it on a call.{" "}
-        <a href={c.source.href} target="_blank" rel="noreferrer">{c.source.label} ↗</a>
+        <a href={c.source.href} target="_blank" rel="noreferrer">{c.source.label} <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>
       </p>
     </Reveal>
   );
