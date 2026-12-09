@@ -65,9 +65,7 @@ html {
 
 body {
   margin: 0;
-  /* Paper under everything: a soft relief tile, very faint. The fine grain sits on top (.paper). */
-  background: var(--bg) url("/textures/paper.svg") repeat;
-  background-size: 640px 640px;
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -989,6 +987,17 @@ div:has(> #work) + .section { padding-block-start: 0; }
 /* ─────────────────────────────────────────────────────────────
    Paper + hand layer
    ───────────────────────────────────────────────────────────── */
+/* A real paper scan behind everything, faded into the warm background. The fine grain sits on top (.paper). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/textures/paper.jpg") center / cover no-repeat;
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+}
 .paper {
   position: fixed;
   inset: 0;
