@@ -32,9 +32,9 @@ export const site = {
 
   obvious: {
     title: "Usability isn’t only about screens.",
-    body: "A handle that says pull. A sign you read once. Good things **don’t make you think**. That’s the bar.",
+    body: "A door you find without looking. A sign you read once. Good things **don’t make you think**. That’s the bar.",
     items: [
-      { key: "door", label: "A handle that says pull" },
+      { key: "door", label: "A door you find without looking" },
       { key: "sign", label: "A sign you read once" },
       { key: "steps", label: "Steps you just follow" },
       { key: "ui", label: "A button that says what it does" },
