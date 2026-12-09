@@ -1943,3 +1943,47 @@ body::before { opacity: 0.5; background-size: cover; filter: grayscale(1); }
   .story-badges { top: -14px; left: auto !important; right: 8px !important; }
   .yc-sticker { transform: rotate(-4deg) scale(0.68) !important; transform-origin: top right; gap: 8px; }
 }
+
+/* Hero word: crossed out and rewritten by hand instead of typed */
+.hero-title { line-height: 1.1; }
+.hero-title .typed.word--hand { position: relative; display: block; width: fit-content; }
+.typed-ink { display: inline-block; clip-path: inset(-0.4em 0 -0.4em 0); transition: clip-path 0.42s cubic-bezier(0.6, 0, 0.4, 1), opacity 0.42s; }
+.typed.is-erase .typed-ink { clip-path: inset(-0.4em 0 -0.4em 100%); opacity: 0.3; }
+.typed.is-write .typed-ink { animation: hand-write 0.9s cubic-bezier(0.45, 0, 0.3, 1) both; }
+@keyframes hand-write { from { clip-path: inset(-0.4em 100% -0.4em 0); } to { clip-path: inset(-0.4em 0 -0.4em 0); } }
+.hero-title .typed.word--hand { background-size: 100% 0.22em; transition: background-size 0.42s cubic-bezier(0.6, 0, 0.4, 1); }
+.hero-title .typed.is-erase.word--hand { background-size: 0% 0.22em; background-position: right bottom; }
+.hero-title .typed.is-write.word--hand { animation: hand-underline 0.9s 0.35s cubic-bezier(0.45, 0, 0.3, 1) both; }
+@keyframes hand-underline { from { background-size: 0% 0.22em; } to { background-size: 100% 0.22em; } }
+.typed-strike { position: absolute; left: -2%; top: 28%; width: 104%; height: 0.36em; overflow: visible; pointer-events: none; }
+.typed-strike path { fill: none; stroke: var(--ink); stroke-width: 4px; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.typed.is-strike .typed-strike path { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 0.5s cubic-bezier(0.5, 0, 0.3, 1); }
+.typed.is-erase .typed-strike path { opacity: 0; stroke-dashoffset: 0; transition: opacity 0.35s; }
+
+/* Same flat bar as the hero word, in ink: for yellow backgrounds */
+.ink-bar { display: inline-block; line-height: 1; padding-bottom: 0.1em; background: linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 0.07em no-repeat; }
+
+/* One yellow everywhere */
+:root {
+  --yellow: #fbd94a;
+  --warm: var(--yellow);
+  --warm-soft: rgba(251, 217, 74, 0.5);
+  --note-yellow: var(--yellow);
+  --hl-yellow: var(--yellow);
+  --orange: var(--yellow);
+}
+.ch--now, :root { --blob: var(--yellow); }
+
+/* Underline that draws itself in, replacing the circle */
+.mark-line {
+  background: linear-gradient(var(--hl-yellow), var(--hl-yellow)) 0 92% / 0% 0.22em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.9s var(--d, 0.2s) cubic-bezier(0.6, 0, 0.3, 1);
+}
+.mark-line.is-in { background-size: 100% 0.22em; }
+.contact .mark-line { --hl-yellow: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .mark-line { background-size: 100% 0.22em; transition: none; } }
+.contact .mark-line { display: inline-block; line-height: 1; padding-bottom: 0.1em; background-position: 0 100%; background-size: 0% 0.07em; }
+.contact .mark-line.is-in { background-size: 100% 0.07em; }
+@media (prefers-reduced-motion: reduce) { .contact .mark-line { background-size: 100% 0.07em; } }

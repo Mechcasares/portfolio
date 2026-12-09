@@ -51,7 +51,7 @@ export function Contact() {
         <h2 id="contact-title" className="mono contact-lead">Contact</h2>
         <Reveal>
           <a className="contact-mail" href={`mailto:${site.email}`}>
-            Let’s <Circled seed={9} delay={0.5}>talk</Circled>
+            Let’s <Circled delay={0.5}>talk</Circled>
           </a>
         </Reveal>
         <div className="contact-row">

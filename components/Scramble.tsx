@@ -5,47 +5,41 @@ import { useEffect, useState } from "react";
 // The hero's moving word. Server render is the real text, and screen readers
 // always get the real title.
 
-/** One word that keeps changing, like someone retyping it: backspace, then type the next one. */
-function CyclingWord({ words, className = "", hold = 2800, typeMs = 85, eraseMs = 45 }: { words: string[]; className?: string; hold?: number; typeMs?: number; eraseMs?: number }) {
-  const [live, setLive] = useState(words[0]);
-  const [typing, setTyping] = useState(false);
+/** One word that keeps changing, like someone editing by hand: scribble it out, wipe it, write the next one. */
+type Phase = "shown" | "strike" | "erase" | "write";
+function CyclingWord({ words, className = "", hold = 3000 }: { words: string[]; className?: string; hold?: number }) {
+  const [i, setI] = useState(0);
+  const [phase, setPhase] = useState<Phase>("shown");
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || words.length < 2) return;
-    let i = 0;
-    let text = words[0];
     let id = 0;
     const wait = (ms: number, fn: () => void) => { id = window.setTimeout(fn, ms); };
-    const erase = () => {
-      setTyping(true);
-      if (text.length > 0) {
-        text = text.slice(0, -1);
-        setLive(text);
-        wait(eraseMs, erase);
-      } else {
-        i = (i + 1) % words.length;
-        wait(220, type);
-      }
+    const cycle = () => {
+      if (document.hidden) return wait(hold, cycle);
+      setPhase("strike");
+      wait(520, () => {
+        setPhase("erase");
+        wait(420, () => {
+          setI((n) => (n + 1) % words.length);
+          setPhase("write");
+          wait(900, () => {
+            setPhase("shown");
+            wait(hold, cycle);
+          });
+        });
+      });
     };
-    const type = () => {
-      const next = words[i];
-      if (text.length < next.length) {
-        text = next.slice(0, text.length + 1);
-        setLive(text);
-        wait(typeMs + Math.random() * 50, type);
-      } else {
-        setTyping(false);
-        wait(hold, () => (document.hidden ? wait(hold, erase) : erase()));
-      }
-    };
-    wait(hold, erase);
+    wait(hold, cycle);
     return () => window.clearTimeout(id);
-  }, [words, hold, typeMs, eraseMs]);
+  }, [words, hold]);
 
   return (
-    <span className={`typed ${className}`}>
-      {live || "\u200b"}
-      <span className={`caret${typing ? " is-typing" : ""}`} aria-hidden="true" />
+    <span className={`typed is-${phase} ${className}`}>
+      <span className="typed-ink">{words[i]}</span>
+      <svg className="typed-strike" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M2 12 C14 6 22 15 34 9 S56 14 68 8 S88 13 98 9" pathLength={1} />
+      </svg>
     </span>
   );
 }

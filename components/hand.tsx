@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { roughArrow, roughEllipse, roughLine, roughRect, roughUnderline } from "@/lib/rough";
 
@@ -84,26 +84,19 @@ function PenBox({
 /** Circles a word or phrase with a loose pen loop. */
 export function Circled({
   children,
-  seed = 3,
   delay = 0.2,
-  trigger = "view",
 }: {
   children: ReactNode;
   seed?: number;
   delay?: number;
   trigger?: Trigger;
 }) {
+  // Was a hand drawn circle. Now the same flat yellow bar as the highlights, drawn left to right when it scrolls in.
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "0px 0px -12% 0px" });
   return (
-    <span className="circled">
+    <span ref={ref} className={`mark-line${inView ? " is-in" : ""}`} style={{ "--d": `${delay}s` } as CSSProperties}>
       {children}
-      <PenBox
-        className="circled-svg"
-        draw={(w, h) => roughEllipse(w / 2, h / 2, w * 0.47, h * 0.42, seed)}
-        delay={delay}
-        duration={1.1}
-        trigger={trigger}
-        width={2.4}
-      />
     </span>
   );
 }
