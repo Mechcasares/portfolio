@@ -1987,3 +1987,22 @@ body::before { opacity: 0.5; background-size: cover; filter: grayscale(1); }
 .contact .mark-line { display: inline-block; line-height: 1; padding-bottom: 0.1em; background-position: 0 100%; background-size: 0% 0.07em; }
 .contact .mark-line.is-in { background-size: 100% 0.07em; }
 @media (prefers-reduced-motion: reduce) { .contact .mark-line { background-size: 100% 0.07em; } }
+
+/* Hero word v2: underlined while it holds, crossed out with one flat ink line, then rewritten */
+.typed-strike { display: none; }
+.typed .typed-ink { position: relative; opacity: 1 !important; }
+.typed .typed-ink::after {
+  content: "";
+  position: absolute;
+  left: -0.04em;
+  right: -0.04em;
+  top: 0.56em;
+  height: 0.07em;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+.typed.is-strike .typed-ink::after,
+.typed.is-erase .typed-ink::after { transform: scaleX(1); transition: transform 0.45s cubic-bezier(0.6, 0, 0.3, 1); }
+.hero-title .typed.is-strike.word--hand { background-size: 0% 0.22em; background-position: right bottom; transition: background-size 0.45s cubic-bezier(0.6, 0, 0.3, 1); }

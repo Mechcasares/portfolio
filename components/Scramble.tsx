@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 // The hero's moving word. Server render is the real text, and screen readers
 // always get the real title.
 
-/** One word that keeps changing, like someone editing by hand: scribble it out, wipe it, write the next one. */
+/** One word that keeps changing, like someone editing by hand: cross it out with one clean line, wipe it, write the next one underlined. */
 type Phase = "shown" | "strike" | "erase" | "write";
 function CyclingWord({ words, className = "", hold = 3000 }: { words: string[]; className?: string; hold?: number }) {
   const [i, setI] = useState(0);
@@ -18,7 +18,7 @@ function CyclingWord({ words, className = "", hold = 3000 }: { words: string[]; 
     const cycle = () => {
       if (document.hidden) return wait(hold, cycle);
       setPhase("strike");
-      wait(520, () => {
+      wait(1100, () => {
         setPhase("erase");
         wait(420, () => {
           setI((n) => (n + 1) % words.length);
@@ -37,9 +37,6 @@ function CyclingWord({ words, className = "", hold = 3000 }: { words: string[]; 
   return (
     <span className={`typed is-${phase} ${className}`}>
       <span className="typed-ink">{words[i]}</span>
-      <svg className="typed-strike" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M2 12 C14 6 22 15 34 9 S56 14 68 8 S88 13 98 9" pathLength={1} />
-      </svg>
     </span>
   );
 }
