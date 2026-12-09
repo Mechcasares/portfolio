@@ -10,8 +10,8 @@ export function Path() {
   return (
     <div className="path" aria-labelledby="path-title">
       <div className="path-head">
-        <p id="path-title" className="code-label">// how I got here</p>
-        <p className="path-flow" aria-hidden="true">
+        <p id="path-title" className="mono">How I got here</p>
+        <p className="path-flow mono" aria-hidden="true">
           then <span className="path-flow-arrow">→</span> <strong>now</strong>
         </p>
       </div>

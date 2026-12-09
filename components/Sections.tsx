@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { site } from "@/content/site";
-import { Arrow, Note, PenFrame, Underlined } from "./hand";
+import { Arrow, Circled, Note, PenFrame } from "./hand";
 import { Reveal } from "./motion";
 import { Rich } from "./Rich";
 import { Path } from "./Path";
@@ -26,9 +26,6 @@ export function About() {
         </Reveal>
 
         <div className="about-card">
-          <Reveal>
-            <p className="about-title" aria-hidden="true">{site.about.title}</p>
-          </Reveal>
           <Reveal className="about-body">
             {site.about.body.map((b) => (
               <p key={b.slice(0, 24)}><Rich text={b} /></p>
@@ -54,7 +51,7 @@ export function Contact() {
         <h2 id="contact-title" className="mono contact-lead">Contact</h2>
         <Reveal>
           <a className="contact-mail" href={`mailto:${site.email}`}>
-            Let’s <Underlined seed={9} delay={0.5}>talk</Underlined>
+            Let’s <Circled seed={9} delay={0.5}>talk</Circled>
           </a>
         </Reveal>
         <div className="contact-row">

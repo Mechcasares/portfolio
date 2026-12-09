@@ -1912,3 +1912,34 @@ body::before { opacity: 0.5; background-size: cover; filter: grayscale(1); }
 .caret.is-typing { animation: none; }
 @keyframes caret { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .caret { display: none; } }
+
+/* Fewer variants: serif for titles (upright), sans for text, sans caps for labels and notes */
+.ch-name { font-style: normal; font-weight: 500; }
+.ch-adds { font-family: var(--font-sans); font-style: normal; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 12px; }
+.path-head .mono, .path-flow.mono { font-size: 11.5px; color: var(--muted); }
+.path-flow strong { color: var(--ink); font-weight: 600; }
+.contact .circled-svg { color: var(--ink); }
+
+/* Hover notes beside work titles: small, wrapped, and on a paper chip so they stay legible over images */
+.hover-note { z-index: 5; }
+.hover-note svg { width: clamp(44px, 4.5vw, 72px); }
+.hover-note .note {
+  font-size: 12.5px;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  white-space: normal;
+  max-width: 18ch;
+  margin-top: 0.35em;
+  padding: 6px 10px;
+  background: var(--bg);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.hover-note .note { width: max-content; max-width: 22ch; }
+@media (max-width: 719px) { .hover-note .note { margin-top: 8px; box-shadow: none; } }
+/* Mobile: the YC sticker sits on the image corner, small, so it never covers case content */
+@media (max-width: 719px) {
+  .story-badges { top: -14px; left: auto !important; right: 8px !important; }
+  .yc-sticker { transform: rotate(-4deg) scale(0.68) !important; transform-origin: top right; gap: 8px; }
+}

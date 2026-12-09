@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getNextProject, type Block, type Img, type Project, type Section } from "@/content/projects";
 import { CaseNav } from "./CaseNav";
-import { Arrow, Circled, Note, Underlined } from "./hand";
+import { Arrow, Circled, Note } from "./hand";
 import { Enter, ParallaxMedia, Reveal, WordReveal } from "./motion";
 import { Visual } from "./Visual";
 import { Rich, plain } from "./Rich";
@@ -46,7 +46,7 @@ function Lead({ text, mark, seed }: { text: string; mark?: string; seed: number 
       <p className="cs-lead">
         {text.slice(0, at)}
         <span style={{ whiteSpace: "nowrap" }}>
-          <Underlined seed={seed} delay={0.5}>{mark}</Underlined>
+          <Circled seed={seed} delay={0.5}>{mark}</Circled>
           {glue}
         </span>
         {rest.slice(glue.length)}
