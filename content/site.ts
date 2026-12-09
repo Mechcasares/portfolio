@@ -13,10 +13,10 @@ export const site = {
     role: "Staff Product Designer",
     what: "AI for retail",
     blurb:
-      "CFY uses **AI** to help stores like REVOLVE and Saks Off Fifth choose what to show each shopper. I design the tools behind it and the **design system** they’re built on.",
+      "CFY uses **AI** to help stores like REVOLVE and Saks OFF 5TH choose what to show each shopper. I design the tools behind it and the **design system** they’re built on.",
     facts: [
       { label: "Stage", value: "$8.3M seed (2025)" },
-      { label: "Partners", value: "REVOLVE, Lulus, Saks Off Fifth" },
+      { label: "Partners", value: "REVOLVE, Lulus, Saks OFF 5TH" },
       { label: "So far", value: "**25%** less manual product work" },
     ],
     source: { label: "CFY seed announcement (2025)", href: "https://retailboss.co/shopping-stories-curated-for-you-ai/" },
@@ -25,7 +25,7 @@ export const site = {
   links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/mercedescasares" }],
 
   hero: {
-    title: "I untangle *crypto* products.",
+    title: "I untangle *crypto* products",
     // The word walks through real work (Ping, Eden, CFY) and stops on the last one
     words: ["workplace", "retail AI", "complicated"],
     supporting:
@@ -33,7 +33,7 @@ export const site = {
   },
 
   obvious: {
-    title: "Usability happens off screen too.",
+    title: "Usability happens off screen too",
     body: "A door you find without looking. A sign you read once. Good design works **before you think about it**.",
     items: [
       { key: "door", label: "A door you find without looking" },
@@ -64,7 +64,7 @@ export const site = {
       { era: "Going digital", stage: "Digital", art: "screen", body: "Wrote for the web and watched what people do on a screen.", adds: "clarity" },
       { era: "Learning to build", stage: "Development", art: "code", body: "Learned HTML and CSS/SASS and built interfaces myself.", adds: "code" },
       { era: "Finding design", stage: "UX/UI", art: "wire", body: "Designed flows where words and screens work together.", adds: "structure" },
-      { era: "Today", stage: "Product Design", art: "product", body: "Eden, then Settle, now Staff Product Designer at CFY. I use everything above.", adds: "product thinking", now: true },
+      { era: "Today", stage: "Product design", art: "product", body: "Eden, then Settle, now Staff Product Designer at CFY. I use everything above.", adds: "product thinking", now: true },
     ],
     sum: ["storytelling", "design", "technology", "product thinking"],
     more: "Want the full story?",

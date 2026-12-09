@@ -188,7 +188,7 @@ export function CaseStudy({ project }: { project: Project }) {
       <header className="container cs-header">
         <Enter delay={0.05}>
           <Link href="/#work" className="cs-back mono">
-            <span className="arrow" aria-hidden="true">←</span> All work
+            <span className="arrow" aria-hidden="true">←</span> See all work
           </Link>
         </Enter>
         <Enter delay={0.12} className="cs-eyebrow mono">
