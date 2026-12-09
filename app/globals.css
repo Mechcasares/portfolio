@@ -1,12 +1,12 @@
-/* Nanum Pen Script (SIL OFL), self hosted: a thin, tall pen hand. It runs small, so it is
+/* Ephesis (SIL OFL), self hosted: a thin, loose signature hand. It runs small, so it is
    scaled up, and declared for every weight so bold is never faked. */
 @font-face {
   font-family: "Hand";
-  src: url("/fonts/nanum-pen-script.woff2") format("woff2");
+  src: url("/fonts/ephesis.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
-  size-adjust: 125%;
+  size-adjust: 150%;
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -1768,78 +1768,7 @@ body::before {
   -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent);
   mask-image: linear-gradient(180deg, #000 82%, transparent);
 }
-.collage {
-  position: absolute;
-  top: clamp(40px, 6vw, 96px);
-  right: max(24px, calc((100vw - 1400px) / 2 + 24px));
-  width: min(40vw, 560px);
-  height: 540px;
-  pointer-events: none;
-}
-.collage-layer { position: absolute; will-change: transform; }
-.collage-card { left: 0; top: 70px; width: 72%; z-index: 1; }
-.collage-photo { right: 0; top: 0; width: 34%; z-index: 3; }
-.collage-shot { left: 12%; top: 330px; width: 42%; z-index: 2; }
-.collage-note { right: 6%; top: 300px; z-index: 4; }
 
-.index-card {
-  position: relative;
-  background-color: var(--card);
-  background-image: var(--grain), repeating-linear-gradient(180deg, transparent 0 37px, var(--card-rule) 37px 38px);
-  background-position: 0 0, 0 40px;
-  padding: 18px 22px 26px;
-  transform: rotate(-3deg);
-  box-shadow: 0 1px 1px rgba(40, 30, 20, 0.1), 0 14px 30px -14px rgba(60, 40, 30, 0.35);
-}
-.ic-head {
-  font-family: var(--font-label);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 11px;
-  color: #4d6a4c;
-  text-align: center;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--card-rule);
-  margin-bottom: 10px;
-}
-.ic-label { font-family: var(--font-sans); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #7d8c7a; margin-top: 8px; }
-.ic-hand { font-family: var(--font-hand); font-size: 40px; line-height: 1; color: var(--oxblood); transform: rotate(-2deg); margin: 2px 0 4px 18px; }
-.ic-type { font-family: var(--font-label); font-size: 14px; line-height: 1.35; color: var(--oxblood); }
-.ic-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border-top: 1px solid var(--card-rule); margin-top: 10px; }
-
-.scrap { position: relative; background: #fff; padding: 7px; box-shadow: 0 1px 1px rgba(40, 30, 20, 0.12), 0 16px 28px -14px rgba(60, 40, 30, 0.45); }
-.scrap img { display: block; width: 100%; height: auto; filter: saturate(0.9) contrast(1.02); }
-.scrap::after { content: ""; position: absolute; inset: 7px; background: var(--grain); opacity: 0.35; mix-blend-mode: multiply; pointer-events: none; }
-.scrap--photo { transform: rotate(5deg); }
-.scrap--photo img { aspect-ratio: 4 / 5; object-fit: cover; }
-.scrap--shot { transform: rotate(-6deg); padding: 0; }
-.scrap--shot::after { inset: 0; }
-.clip {
-  position: absolute;
-  top: -26px;
-  left: 18%;
-  width: 18px;
-  height: 58px;
-  z-index: 2;
-  border: 2px solid #9a9a9a;
-  border-radius: 9px;
-  transform: rotate(-8deg);
-  box-shadow: 1px 1px 0 rgba(255, 255, 255, 0.6) inset, 1px 2px 2px rgba(0, 0, 0, 0.12);
-}
-.clip::before {
-  content: "";
-  position: absolute;
-  left: 2px;
-  right: 2px;
-  top: 8px;
-  bottom: 4px;
-  border: 2px solid #9a9a9a;
-  border-top: 0;
-  border-radius: 0 0 6px 6px;
-}
-.collage-hand { font-family: var(--font-hand); font-size: 30px; color: var(--pen); transform: rotate(-6deg); display: flex; align-items: flex-end; gap: 4px; white-space: nowrap; }
-.collage-arrow { width: 46px; height: 32px; fill: none; stroke: var(--pen); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; order: -1; transform: translateY(-16px); }
-@media (max-width: 1099px) { .collage { display: none; } }
 
 /* Contact sits on a sheet of dusty pink kraft */
 .contact {
@@ -1857,3 +1786,7 @@ body::before {
 .contact-lead { color: var(--oxblood); }
 .tangle .pen { color: var(--pen); }
 .tangle-hand { stroke: var(--ink); }
+/* The signature hand has long descenders: give it room in the title */
+.hero-title { line-height: 1.04; }
+.hero-title .word--hand { transform: rotate(-2deg) translateY(-0.1em); }
+.tangle { margin-bottom: clamp(40px, 7vw, 110px); }

@@ -48,7 +48,7 @@ export function Tangle({ delay = 0.9 }: { delay?: number }) {
         animate={{ pathLength: 1 }}
         transition={{ duration: 2.2, ease: [0.45, 0, 0.2, 1], delay }}
       />
-      <motion.g style={{ x: handX, y: 41, rotate: handR, scale: 1.3, originX: "0px", originY: "0px" }}>
+      <motion.g style={{ x: handX, y: 41, rotate: handR, scale: 1.15, originX: "0px", originY: "0px" }}>
         <motion.path
           className="tangle-hand"
           d={HAND}

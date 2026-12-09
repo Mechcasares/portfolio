@@ -3,7 +3,6 @@ import { Tangle } from "./Tangle";
 import { Enter } from "./motion";
 import { ScrambleTitle } from "./Scramble";
 import { Rich } from "./Rich";
-import { HeroCollage } from "./HeroCollage";
 import { HeroBg } from "./HeroBg";
 
 export function Hero() {
@@ -19,7 +18,6 @@ export function Hero() {
       </Enter>
 
       <HeroBg />
-      <HeroCollage />
       <h1 id="hero-title" className="hero-title">
         <ScrambleTitle text={site.hero.title} />
       </h1>
