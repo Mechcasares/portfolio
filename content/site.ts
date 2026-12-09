@@ -29,7 +29,7 @@ export const site = {
     // The word walks through real work (Ping, Eden, CFY) and stops on the last one
     words: ["workplace", "retail AI", "complicated"],
     supporting:
-      "Hi, I’m Mercedes. I make **hard things easy to use**, from sending money to booking a desk.",
+      "Hi, I’m Mercedes. I take products with too many rules and make them **easy to use**. Nobody reads the manual anyway.",
   },
 
   obvious: {
@@ -55,7 +55,7 @@ export const site = {
     title: "about me:",
     body: [
       "I studied **communication**, learned to write code and found product design in the middle. It’s where **storytelling, systems and technology** meet.",
-      "I like the messy part, with lots of rules and lots of opinions. I work **closely with product and engineering** until the answer feels obvious.",
+      "I like the messy part, the one with lots of rules and even more opinions. I work **closely with product and engineering** until the answer feels obvious.",
     ],
     // How I got here: each stage adds one layer to the next.
     // My story in five chapters, oldest to today. Each one hands a layer to the next.

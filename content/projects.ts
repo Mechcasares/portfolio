@@ -80,7 +80,7 @@ export const projects: Project[] = [
     title: "Ping",
     category: "Fintech / Crypto",
     summary:
-      "Crypto felt too technical for most people. I designed **step by step flows** that feel like a regular bank. Ping grew to **20k+ users** and **$10M+ a month**.",
+      "Most people don’t want to learn crypto. They want to get paid. So I designed **flows that feel like a regular bank**. Ping grew to **20k+ users** moving **$10M+ a month**.",
     year: "2024 to 2026",
     role: "Product Designer",
     company: "Settle Network",
@@ -148,7 +148,7 @@ export const projects: Project[] = [
         body: [
           "We had to make it simple **without hiding the details**. People still needed to see what they were sending, how and what the other person would get.",
           "We also started from a brandbook. It had to become a **product identity** that worked on **three platforms**.",
-          "I didn’t know much about crypto when I joined, so I **learned fast**: how wallets differ, how networks work and what other payment apps do well.",
+          "I joined knowing about as much crypto as our users. That turned out to be **my best research tool**. I learned how wallets differ, how networks work and what other payment apps do well.",
         ],
       },
       {
@@ -241,7 +241,7 @@ export const projects: Project[] = [
     title: "Eden",
     category: "B2B SaaS / Workplace",
     summary:
-      "Hybrid offices were back on spreadsheets. I gave each task **its own flow** and rebuilt the navigation. **Adoption went up.**",
+      "Hybrid offices paid for a platform and still ran on spreadsheets. I gave each task **its own flow** and rebuilt the navigation. **Adoption went up.**",
     year: "2023",
     role: "Product Designer",
     company: "Eden",
@@ -295,8 +295,8 @@ export const projects: Project[] = [
       {
         id: "problem",
         title: "Problem",
-        lead: "When the tool didn’t fit, teams stopped using it.",
-        mark: "stopped using it",
+        lead: "When the tool didn’t fit, people found workarounds.",
+        mark: "found workarounds",
         body: [
           "Users and the team kept raising the same issue. Hybrid schedules created new needs **the product had to catch up with**. **Adoption stalled.**",
         ],
