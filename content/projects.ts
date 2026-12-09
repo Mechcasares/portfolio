@@ -181,7 +181,7 @@ export const projects: Project[] = [
         title: "Design",
         lead: "Familiar patterns for a new kind of money.",
         body: [
-          "Invoices, activity, buy, sell, deposit, withdraw and swap share **one structure**, and the balance is always on screen. Confirmations say exactly **what you sent, to who and how much**.",
+          "Invoices, activity, buy, sell, deposit, withdraw and swap share **one structure**. The balance is always on screen. Confirmations say exactly **what you sent, to who and how much**.",
           "I led the **design system** with one of the founders. We turned the brandbook into layouts, hierarchy and UI patterns that help people get things done.",
         ],
         blocks: [
@@ -326,7 +326,7 @@ export const projects: Project[] = [
         lead: "Give each task its own flow, then rebuild the structure around it.",
         mark: "its own flow",
         body: [
-          "Start with what people do most, **desk and room booking**, and make each one obvious. Then fix the **dashboard and navigation** so admins land in the right place.",
+          "Start with what people do most, **desk and room booking**. Make each one obvious. Then fix the **dashboard and navigation** so admins land in the right place.",
         ],
       },
       {
