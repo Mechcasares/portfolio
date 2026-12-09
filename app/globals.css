@@ -1886,3 +1886,8 @@ body::before { opacity: 0.5; background-size: cover; filter: grayscale(1); }
 .ch { --blob: #fffaf1; --fill: #fffaf1; }
 .ch--now { --blob: #fbd94a; --fill: #fffaf1; }
 .hero-title .scr.word--hand { display: block; width: fit-content; }
+
+/* "Currently" is a live status: a leaf green that sits well next to the yellow */
+:root { --live: #3f9a5c; }
+.now-pulse { background: var(--live) !important; animation-name: pulse-live; }
+@keyframes pulse-live { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 45%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
