@@ -1855,3 +1855,5 @@ body::before {
 .contact .contact-mail { color: var(--oxblood); }
 .contact { --pen: var(--oxblood); }
 .contact-lead { color: var(--oxblood); }
+.tangle .pen { color: var(--pen); }
+.tangle-hand { stroke: var(--ink); }
