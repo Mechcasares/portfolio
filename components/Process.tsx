@@ -117,6 +117,8 @@ export function Process() {
   const notesOpacity = useTransform(p, [0.62, 0.7], [1, 0]);
   const noteA = useTransform(p, [0.3, 0.33], [0, 1]);
   const noteB = useTransform(p, [0.34, 0.37], [0, 1]);
+  const noteAVis = useTransform([noteA, notesOpacity], ([a, b]: number[]) => a * b);
+  const noteBVis = useTransform([noteB, notesOpacity], ([a, b]: number[]) => a * b);
   const shipped = useTransform(p, [0.72, 0.78], [0, 1]);
   const shippedRotate = useTransform(p, [0.72, 0.78], [-14, -6]);
   const shippedScale = useTransform(p, [0.72, 0.78], [1.25, 1]);
@@ -168,11 +170,11 @@ export function Process() {
                 </motion.div>
                 <motion.span className="process-edge" style={{ left: edgeLeft, opacity: edgeOpacity }} aria-hidden="true" />
 
-                <motion.span className="note process-note process-note--a" style={{ opacity: noteA }} aria-hidden="true">
-                  <motion.span style={{ opacity: notesOpacity }}>say what was sent, to who</motion.span>
+                <motion.span className="note process-note process-note--a" style={{ opacity: noteAVis }} aria-hidden="true">
+                  say what was sent, to who
                 </motion.span>
-                <motion.span className="note process-note process-note--b" style={{ opacity: noteB }} aria-hidden="true">
-                  <motion.span style={{ opacity: notesOpacity }}>scan fast, act later</motion.span>
+                <motion.span className="note process-note process-note--b" style={{ opacity: noteBVis }} aria-hidden="true">
+                  scan fast, act later
                 </motion.span>
                 <motion.span className="note process-stamp" style={{ opacity: shipped, rotate: shippedRotate, scale: shippedScale }} aria-hidden="true">
                   shipped ✓

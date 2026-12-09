@@ -55,10 +55,10 @@ export function Contact() {
           </a>
         </Reveal>
         <div className="contact-row">
-          <Arrow box={[88, 36]} from={[4, 4]} to={[82, 19]} bend={0.22} seed={12} delay={0.9} />
           <a className="contact-address" href={`mailto:${site.email}`}>
             {site.email}
           </a>
+          <Arrow box={[96, 52]} from={[90, 4]} to={[8, 40]} bend={-0.25} seed={12} delay={0.9} />
         </div>
         <footer className="footer mono">
           <span>© {new Date().getFullYear()} {site.fullName}</span>

@@ -161,7 +161,7 @@ export function Corrected({
 /** A rough pen frame around whatever box it sits in. */
 export function PenFrame({ seed = 21, delay = 0.2 }: { seed?: number; delay?: number }) {
   return (
-    <PenBox className="frame" draw={(w, h) => roughRect(3, 3, w - 6, h - 6, seed, 7)} delay={delay} duration={1.6} trigger="view" width={2} />
+    <PenBox className="frame" draw={(w, h) => roughRect(3, 3, w - 6, h - 6, seed, 7)} delay={delay} duration={1.6} trigger="view" width={2.4} />
   );
 }
 
@@ -199,7 +199,7 @@ export function Arrow({
       style={style}
       aria-hidden="true"
     >
-      <Stroke d={roughArrow(from[0], from[1], to[0], to[1], bend, seed)} delay={delay} duration={0.7} trigger={trigger} width={2} />
+      <Stroke d={roughArrow(from[0], from[1], to[0], to[1], bend, seed)} delay={delay} duration={0.7} trigger={trigger} width={2.4} />
     </svg>
   );
 }
