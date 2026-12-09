@@ -1905,3 +1905,10 @@ body::before { opacity: 0.5; background-size: cover; filter: grayscale(1); }
 }
 .process-stamp { font-size: clamp(14px, 1.2vw, 17px); }
 .about-hi .note, .about-hi { font-size: clamp(12px, 0.95vw, 14px); }
+
+/* Typed word: a thin caret that blinks while resting and holds steady while typing */
+.hero-title .typed.word--hand { display: block; width: fit-content; min-height: 1em; }
+.caret { display: inline-block; width: 0.05em; height: 0.78em; margin-left: 0.06em; background: var(--ink); vertical-align: -0.04em; animation: caret 1.05s steps(1) infinite; }
+.caret.is-typing { animation: none; }
+@keyframes caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .caret { display: none; } }
