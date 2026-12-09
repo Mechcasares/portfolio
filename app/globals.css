@@ -1863,3 +1863,8 @@ body::before {
 .hero-role .dot, .process-chrome i:first-child { background: var(--warm); }
 .process-edge { background: var(--ink); }
 .ch--now .circled-svg, .circled-svg { color: var(--warm); }
+
+/* Folded white paper: a whiter page, the creases do the work */
+:root { --bg: #faf7f2; }
+body::before { opacity: 0.85; background-size: cover; filter: grayscale(1); }
+.process .pencil, .pencil { color: var(--ink); }

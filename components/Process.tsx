@@ -141,10 +141,10 @@ export function Process() {
                 <svg className="sketch" viewBox={`${X0} ${Y0} ${CW} ${CH}`} aria-hidden="true">
                   {/* Same marker weight as the Streamline Freehand icons. */}
                   <g>
-                  <Group paths={structure} progress={p} from={0} to={0.12} className="pencil" width={3.6} />
-                  <Group paths={details} progress={p} from={0.08} to={0.3} className="pencil" width={3} />
+                  <Group paths={structure} progress={p} from={0} to={0.12} className="pencil" width={2.85} />
+                  <Group paths={details} progress={p} from={0.08} to={0.3} className="pencil" width={2.85} />
                   <motion.g className="pen" style={{ opacity: notesOpacity }}>
-                    <Group paths={notes} progress={p} from={0.26} to={0.4} className="pen" width={4.2} />
+                    <Group paths={notes} progress={p} from={0.26} to={0.4} className="pen" width={2.85} />
                   </motion.g>
                   </g>
                 </svg>

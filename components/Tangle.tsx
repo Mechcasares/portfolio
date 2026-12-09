@@ -1,4 +1,5 @@
 "use client";
+// Every doodle on the site renders at about 2.4px, so lines share one pen.
 
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
 
@@ -37,7 +38,7 @@ export function Tangle({ delay = 0.9 }: { delay?: number }) {
         d={d}
         fill="none"
         stroke="var(--ink)"
-        strokeWidth={3}
+        strokeWidth={2.2}
         strokeLinecap="round"
         strokeLinejoin="round"
         initial={{ pathLength: 0 }}
@@ -49,7 +50,7 @@ export function Tangle({ delay = 0.9 }: { delay?: number }) {
           className="tangle-hand"
           d={HAND}
           fill="none"
-          strokeWidth={2.6}
+          strokeWidth={1.9}
           strokeLinecap="round"
           strokeLinejoin="round"
           initial={{ pathLength: 0, opacity: 0 }}

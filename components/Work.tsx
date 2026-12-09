@@ -22,7 +22,7 @@ function HoverNote({ note, seed }: { note: string; seed: number }) {
   return (
     <span className="hover-note" aria-hidden="true">
       <svg className="pen draw" viewBox="0 0 100 60">
-        <path d={roughArrow(6, 44, 92, 22, -0.3, seed)} pathLength={1} fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" />
+        <path d={roughArrow(6, 44, 92, 22, -0.3, seed)} pathLength={1} fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" />
       </svg>
       <span className="note draw-note">{note}</span>
     </span>

@@ -12,7 +12,7 @@ export function Stroke({
   delay = 0,
   duration = 0.9,
   trigger = "view",
-  width = 2,
+  width = 2.4,
 }: {
   d: string;
   delay?: number;
@@ -51,7 +51,7 @@ function PenBox({
   delay,
   duration,
   trigger,
-  width = 2,
+  width = 2.4,
 }: {
   className: string;
   draw: (w: number, h: number) => string;
@@ -102,7 +102,7 @@ export function Circled({
         delay={delay}
         duration={1.1}
         trigger={trigger}
-        width={2.2}
+        width={2.4}
       />
     </span>
   );
@@ -123,7 +123,7 @@ export function Underlined({
   return (
     <span className="underlined">
       {children}
-      <PenBox className="underlined-svg" draw={(w, h) => roughUnderline(w, h * 0.35, seed)} delay={delay} duration={0.8} trigger={trigger} width={2.2} />
+      <PenBox className="underlined-svg" draw={(w, h) => roughUnderline(w, h * 0.35, seed)} delay={delay} duration={0.8} trigger={trigger} width={2.4} />
     </span>
   );
 }
