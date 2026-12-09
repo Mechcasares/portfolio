@@ -7,7 +7,7 @@ export function Rich({ text }: { text: string }) {
     <>
       {parts.map((part, i) =>
         i % 2 ? (
-          <strong key={i} className={(i >> 1) % 2 ? "kw kw--pink" : "kw"}>{part}</strong>
+          <strong key={i} className={["kw", "kw kw--pink", "kw kw--mint", "kw kw--sky"][(i >> 1) % 4]}>{part}</strong>
         ) : (
           <Fragment key={i}>{part}</Fragment>
         ),

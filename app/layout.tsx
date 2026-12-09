@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/inter-tight";
 import "@fontsource-variable/newsreader/standard.css";
-import "@fontsource/courier-prime/400.css";
-import "@fontsource/courier-prime/700.css";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { MotionProvider } from "@/components/motion";
