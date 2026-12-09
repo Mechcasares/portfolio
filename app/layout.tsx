@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/inter-tight";
-import "@fontsource/kalam/400.css";
-import "@fontsource/kalam/700.css";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { MotionProvider } from "@/components/motion";

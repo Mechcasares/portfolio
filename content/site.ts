@@ -28,6 +28,17 @@ export const site = {
     title: "I untangle complicated products.",
     supporting:
       "**Communication** taught me to tell a story. **Code** taught me how things get built. Product design is where I get to use both, to make **complex things feel simple**.",
+    // The brain dump on the desk: every project starts on paper.
+    notes: [
+      { kind: "title", label: "Sketch 01", text: "brain dump", stamp: "Day 1", x: "5%", y: "7%", r: -4 },
+      { kind: "note", text: "who is this for?", x: "37%", y: "4%", r: 3 },
+      { kind: "sketch", text: "one screen?", x: "68%", y: "10%", r: -2 },
+      { kind: "note", text: "too many steps", x: "10%", y: "52%", r: 2 },
+      { kind: "note", text: "what happens after they pay?", x: "41%", y: "49%", r: -3 },
+      { kind: "note", text: "make it obvious", mark: true, x: "71%", y: "56%", r: 4 },
+    ],
+    hint: "move the notes or sketch on the paper",
+    hintTouch: "move the notes around",
   },
 
   obvious: {

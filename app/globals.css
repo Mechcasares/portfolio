@@ -1,3 +1,14 @@
+/* Reenie Beanie (SIL OFL) has one weight and a small x-height: scale it up so it
+   reads at the sizes Kalam used, and declare every weight so bold text is never faked. */
+@font-face {
+  font-family: "Hand";
+  src: url("/fonts/reenie-beanie.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 150%;
+}
+
 /* ─────────────────────────────────────────────────────────────
    Tokens
    ───────────────────────────────────────────────────────────── */
@@ -21,9 +32,9 @@
   --accent: var(--pen);
 
   --font-sans: "Inter Tight Variable", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
-  /* Two typefaces: Inter Tight for everything structural, Caveat for the hand. */
+  /* Two typefaces: Inter Tight for everything structural, Reenie Beanie for the hand. */
   --font-label: var(--font-sans);
-  --font-hand: "Kalam", "Bradley Hand", cursive;
+  --font-hand: "Hand", "Bradley Hand", cursive;
 
   --gutter: 16px;
   --max: 1440px;
@@ -177,10 +188,10 @@ ul, ol { list-style: none; }
 .nav-name .mono { color: var(--faint); font-size: 10.5px; font-weight: 450; letter-spacing: 0.12em; }
 .nav-sign {
   display: inline-block;
-  font-size: 21px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 620;
+  letter-spacing: -0.025em;
   color: var(--ink);
-  transform: translateY(2px) rotate(-1.5deg);
 }
 @media (max-width: 719px) { .nav-name .mono { display: none; } }
 
@@ -241,29 +252,79 @@ ul, ol { list-style: none; }
 }
 .hero-title .circled { color: var(--ink); }
 
-.hero-bottom {
-  margin-top: clamp(40px, 6vw, 88px);
-  align-items: end;
-  row-gap: 32px;
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 4vw, 64px);
+  align-items: center;
 }
 .hero-support {
-  grid-column: 7 / span 5;
-  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  margin-top: clamp(22px, 2.6vw, 36px);
+  font-size: clamp(1.05rem, 1.25vw, 1.2rem);
   line-height: 1.5;
   color: var(--ink-2);
-  max-width: 44ch;
+  max-width: 42ch;
 }
-.hero-cue {
-  grid-column: 1 / span 5;
-  grid-row: 1;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--muted);
-}
+.hero-cue { margin-top: clamp(24px, 3vw, 40px); color: var(--muted); }
+.hero-cue-link { display: inline-flex; align-items: center; gap: 12px; }
 .hero-cue:hover .arrow { transform: translateY(3px); }
-@media (max-width: 719px) {
-  .hero-cue { grid-row: 2; }
+@media (max-width: 959px) {
+  .hero-grid { grid-template-columns: 1fr; }
+}
+
+/* The desk: paper, sticky notes, ink */
+.desk-paper {
+  position: relative;
+  aspect-ratio: 7 / 5;
+  background-color: #fbf9f4;
+  background-image: radial-gradient(circle, rgba(87, 84, 77, 0.2) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  border: 1px solid var(--line);
+  border-radius: 4px 28px 6px 30px;
+  box-shadow: 0 1px 0 rgba(20, 20, 19, 0.04), 0 24px 40px -28px rgba(20, 20, 19, 0.22);
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+.desk-paper.can-draw { cursor: crosshair; }
+.desk-ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.desk-ink path { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.sticky {
+  position: absolute;
+  width: 21%;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  text-align: center;
+  background: #f7d98c;
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 45%);
+  box-shadow: 0 1px 1px rgba(20, 20, 19, 0.08), 0 10px 16px -10px rgba(20, 20, 19, 0.3);
+  cursor: grab;
+  touch-action: none;
+}
+.sticky:active { cursor: grabbing; }
+.sticky-hand { font-family: var(--font-hand); color: #1d1c1a; font-size: clamp(19px, 1.9vw, 27px); line-height: 1.05; }
+.sticky-hand--small { font-size: clamp(16px, 1.45vw, 21px); }
+.sticky-hand.is-marked { text-decoration: underline; text-decoration-color: var(--pen); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.sticky--title { background-color: #f3cf6e; }
+.sticky-label { font-size: clamp(9px, 0.75vw, 11px); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
+.sticky-stamp { font-size: clamp(10px, 0.85vw, 12.5px); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pen); border: 1.5px solid currentColor; border-radius: 3px; padding: 1px 6px; transform: rotate(-6deg); opacity: 0.85; }
+.sticky-wire { width: 70%; height: auto; overflow: visible; }
+.sticky-wire path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.desk-hint { position: absolute; left: 4%; bottom: 3.5%; font-size: clamp(14px, 1.2vw, 18px); pointer-events: none; transform: rotate(-1.5deg); }
+.desk-hint::before { content: "✎ "; }
+.desk-clear { position: absolute; right: 3%; bottom: 3%; background: none; border: 0; padding: 4px 6px; color: var(--muted); cursor: pointer; }
+.desk-clear:hover { color: var(--pen); }
+@media (max-width: 599px) {
+  .desk-paper { aspect-ratio: 5 / 4.6; }
+  .sticky { width: 29%; padding: 6px; }
+  .sticky-hand { font-size: 17px; }
+  .sticky-hand--small { font-size: 15px; }
+  .desk-hint { right: 4%; white-space: normal; }
 }
 
 /* Word reveal */
@@ -1467,8 +1528,7 @@ div:has(> #work) + .section { padding-block-start: 0; }
   border-radius: 2px;
   transform: rotate(45deg);
 }
-.hero-title { padding-bottom: 0; max-width: 12ch; font-size: clamp(3rem, 8.4vw, 8.6rem); line-height: 0.96; }
-.tangle { display: block; width: min(100%, 1100px); height: auto; margin-top: clamp(10px, 1.6vw, 22px); overflow: visible; }
+.hero-title { padding-bottom: 0; max-width: 11ch; font-size: clamp(3rem, 6vw, 6.4rem); line-height: 0.96; }
 .hero-sign {
   display: block;
   width: max-content;
