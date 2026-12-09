@@ -171,7 +171,7 @@ export function Process() {
                 <motion.span className="process-edge" style={{ left: edgeLeft, opacity: edgeOpacity }} aria-hidden="true" />
 
                 <motion.span className="note process-note process-note--a" style={{ opacity: noteAVis }} aria-hidden="true">
-                  say what was sent, to who
+                  say what you sent, to who
                 </motion.span>
                 <motion.span className="note process-note process-note--b" style={{ opacity: noteBVis }} aria-hidden="true">
                   scan fast, act later

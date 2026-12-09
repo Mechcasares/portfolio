@@ -12,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
-  return project ? { description: plain(project.summary) } : {};
+  return project ? { title: project.title, description: plain(project.summary) } : {};
 }
 
 export default async function WorkPage({ params }: { params: Promise<{ slug: string }> }) {

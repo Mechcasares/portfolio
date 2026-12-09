@@ -93,13 +93,13 @@ export const projects: Project[] = [
     scope: ["End to end product design", "Design system (co led)", "Brand to product identity", "Mobile, desktop and web"],
     outcomes: [
       { value: "20k+", label: "users" },
-      { value: "$10M+", label: "monthly volume" },
+      { value: "$10M+", label: "moved each month" },
       { value: "6 mo", label: "to break even" },
     ],
     badges: ["Y Combinator S22"],
     about: {
       items: [
-        { label: "What", value: "Global **neobank** for contractors and freelancers" },
+        { label: "What", value: "Global **digital bank** for contractors and freelancers" },
         { label: "Founded", value: "**2021** in Buenos Aires" },
         { label: "Backed by", value: "Y Combinator S22 and a **$15M** seed (2022)" },
         { label: "Reach", value: "Users in **16 countries** at seed" },
@@ -170,7 +170,7 @@ export const projects: Project[] = [
               },
               {
                 title: "Speed & reliability",
-                body: "Fast and reliable on every screen. We treated both as **design requirements**.",
+                body: "We designed for **speed and reliability** from the first screen.",
               },
             ],
           },
@@ -217,7 +217,7 @@ export const projects: Project[] = [
             kind: "stats",
             items: [
               { value: "20,000+", label: "Users" },
-              { value: "$10M+", label: "Monthly volume" },
+              { value: "$10M+", label: "Moved each month" },
               { value: "6 months", label: "To break even" },
             ],
           },
@@ -250,11 +250,11 @@ export const projects: Project[] = [
     note: "adoption went up!",
     roleDetail: "Product Designer on the office management redesign",
     complexity: "Three tasks squeezed into one form. Navigation that slowed admins down",
-    approach: "One flow per task, a new dashboard and better handoff to engineering",
+    approach: "One flow per task, a new dashboard and clearer specs for engineers",
     scope: ["Office management redesign", "Dashboard architecture and navigation", "Desk and room booking flows", "Design to dev documentation"],
     outcomes: [
-      { value: "↑", label: "platform adoption" },
-      { value: "↓", label: "operational time" },
+      { value: "↑", label: "more teams using it" },
+      { value: "↓", label: "less time on admin" },
       { value: "3", label: "features shipped" },
     ],
     badges: ["Y Combinator S15"],

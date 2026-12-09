@@ -55,16 +55,16 @@ export const site = {
     title: "about me:",
     body: [
       "I studied **communication**, learned to write code and found product design in the middle. It’s where **storytelling, systems and technology** meet.",
-      "I like the messy part, when there are too many rules and too many opinions. I work **closely with product and engineering** until the answer feels obvious.",
+      "I like the messy part, with lots of rules and lots of opinions. I work **closely with product and engineering** until the answer feels obvious.",
     ],
     // How I got here: each stage adds one layer to the next.
     // My story in five chapters, oldest to today. Each one hands a layer to the next.
     path: [
       { era: "Where it started", stage: "Communication", art: "talk", body: "Studied it, then worked in marketing. Learned to tell a story.", adds: "storytelling" },
       { era: "Going digital", stage: "Digital", art: "screen", body: "Wrote for the web and watched what people do on a screen.", adds: "clarity" },
-      { era: "Learning to build", stage: "Development", art: "code", body: "Learned HTML and CSS/SASS and built interfaces myself.", adds: "feasibility" },
+      { era: "Learning to build", stage: "Development", art: "code", body: "Learned HTML and CSS/SASS and built interfaces myself.", adds: "code" },
       { era: "Finding design", stage: "UX/UI", art: "wire", body: "Designed flows where words and screens work together.", adds: "structure" },
-      { era: "Today", stage: "Product Design", art: "product", body: "Eden, then Settle, now Staff Designer at CFY. I use everything above.", adds: "product thinking", now: true },
+      { era: "Today", stage: "Product Design", art: "product", body: "Eden, then Settle, now Staff Product Designer at CFY. I use everything above.", adds: "product thinking", now: true },
     ],
     sum: ["storytelling", "design", "technology", "product thinking"],
     more: "Want the full story?",

@@ -9,7 +9,7 @@ import { site } from "@/content/site";
 import { plain } from "@/components/Rich";
 
 export const metadata: Metadata = {
-  title: site.name,
+  title: { default: `${site.name} · Product Designer`, template: `%s · ${site.name}` },
   description: `${site.role} at ${site.current.name}, ${site.location}. ${plain(site.hero.supporting)}`,
 };
 
