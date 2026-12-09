@@ -17,7 +17,7 @@ export function Hero() {
       </Enter>
 
       <h1 id="hero-title" className="hero-title">
-        <ScrambleTitle text={site.hero.title} />
+        <ScrambleTitle text={site.hero.title} words={site.hero.words} />
       </h1>
       <Tangle delay={0.8} />
 

@@ -3,8 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 // Text scramble: letters shuffle through random glyphs and settle left to right.
-// Plays once on mount. Server render is the real text,
-// and screen readers always get the real text.
+// Server render is the real text, and screen readers always get the real text.
 
 const GLYPHS = "abcdefghijklmnopqrstuvwxyz#%&*+=?/<>";
 
@@ -55,27 +54,58 @@ function Slot({ real, live, className = "" }: { real: string; live: string; clas
   );
 }
 
-/** A title that scrambles in once, quickly, on load. *word* is set by hand. */
-export function ScrambleTitle({ text, delay = 0.2 }: { text: string; delay?: number }) {
+/** One word that keeps changing: it scrambles from one word into the next, settling left to right. */
+function CyclingWord({ words, className = "", hold = 2600, duration = 650 }: { words: string[]; className?: string; hold?: number; duration?: number }) {
+  const [target, setTarget] = useState(words[0]);
+  const [live, setLive] = useState(words[0]);
+  const raf = useRef(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || words.length < 2) return;
+    let i = 0;
+    let from = words[0];
+    const morph = (to: string) => {
+      const start = performance.now();
+      const n = Math.max(from.length, to.length);
+      setTarget(to);
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - start) / duration);
+        const settled = Math.floor(t * n);
+        const len = Math.round(from.length + (to.length - from.length) * t);
+        let s = "";
+        for (let k = 0; k < len; k++) s += k < settled ? (to[k] ?? "") : GLYPHS[(Math.random() * 26) | 0];
+        setLive(t < 1 ? s : to);
+        if (t < 1) raf.current = requestAnimationFrame(tick);
+        else from = to;
+      };
+      raf.current = requestAnimationFrame(tick);
+    };
+    const id = window.setInterval(() => {
+      if (document.hidden) return;
+      i = (i + 1) % words.length;
+      morph(words[i]);
+    }, hold + duration);
+    return () => {
+      window.clearInterval(id);
+      cancelAnimationFrame(raf.current);
+    };
+  }, [words, hold, duration]);
+
+  return <Slot real={target} live={live} className={className} />;
+}
+
+/** The hero title. Only the *word* moves: it cycles through a few ways to say complicated. */
+export function ScrambleTitle({ text, words }: { text: string; words: string[] }) {
   const plain = text.replace(/\*/g, "");
-  const { out } = useScramble(plain, { onMount: true, delay, duration: 700 });
-  const words = text.split(" ");
-  let offset = 0;
+  const parts = text.split(/(\*[^*]+\*)/);
   return (
     <span className="scr-title">
       <span className="sr-only">{plain}</span>
-      {words.map((w, i) => {
-        const hand = /^\*.*\*[.,]?$/.test(w);
-        const real = w.replace(/\*/g, "");
-        const live = out.slice(offset, offset + real.length);
-        offset += real.length + 1;
-        return (
-          <span key={i}>
-            <Slot real={real} live={live} className={hand ? "word--hand" : ""} />
-            {i < words.length - 1 ? " " : null}
-          </span>
-        );
-      })}
+      <span aria-hidden="true">
+        {parts.map((p, i) =>
+          p.startsWith("*") ? <CyclingWord key={i} words={[p.slice(1, -1), ...words]} className="word--hand" /> : <span key={i}>{p}</span>,
+        )}
+      </span>
     </span>
   );
 }

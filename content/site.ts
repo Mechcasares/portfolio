@@ -26,6 +26,8 @@ export const site = {
 
   hero: {
     title: "I untangle *complicated* products.",
+    // The highlighted word cycles through these after the first one
+    words: ["messy", "tangled", "confusing", "crowded"],
     supporting:
       "**Communication** taught me to tell a story. **Code** taught me how things get built. Product design is where I get to use both, to make **complex things feel simple**.",
   },
