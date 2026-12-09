@@ -1868,3 +1868,11 @@ body::before {
 :root { --bg: #faf7f2; }
 body::before { opacity: 0.85; background-size: cover; filter: grayscale(1); }
 .process .pencil, .pencil { color: var(--ink); }
+
+/* Doodle icons: one pen, one ink */
+.doodle-stroke { fill: none; stroke: currentColor; stroke-width: 2.4px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+.obvious-icon, .ch-art, .ch--now .ch-art, .obvious-item:hover .obvious-icon, .ch:hover .ch-art { color: var(--ink); }
+
+/* Contact: the address underline is ink, not grey */
+.contact .contact-address { border-color: var(--ink); text-decoration-color: var(--ink); }
+.ch-art { width: 50px; height: 50px; margin: 10px 0 8px -4px; }

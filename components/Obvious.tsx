@@ -3,7 +3,7 @@
 import { site } from "@/content/site";
 import { Reveal } from "./motion";
 import { Rich } from "./Rich";
-import { FreehandIcon } from "./FreehandIcon";
+import { DoodleIcon } from "./DoodleIcon";
 
 export function Obvious() {
   const o = site.obvious;
@@ -21,7 +21,7 @@ export function Obvious() {
         <ul className="obvious-items">
           {o.items.map((it, i) => (
             <Reveal as="li" key={it.key} className="obvious-item" delay={i * 0.08}>
-              <FreehandIcon name={it.key} className="obvious-icon" delay={0.15} />
+              <DoodleIcon name={it.key} className="obvious-icon" delay={0.15} />
               <span className="obvious-label">{it.label}</span>
             </Reveal>
           ))}

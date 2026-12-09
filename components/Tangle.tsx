@@ -3,21 +3,32 @@
 
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
 
-// A pen line that starts as a tangle and ends in a hand. As you scroll, the hand pulls and the loops come undone.
+// A pen line that starts as a scribbled knot and ends in a hand. As you scroll, the hand pulls:
+// the end near the hand unravels first, then the knot comes undone into one straight line.
 function tanglePath(a: number) {
+  const N = 520, loops = 14, cx = 165, cy = 40;
   const pts: string[] = [];
-  const loops = 5;
-  const steps = 120;
-  for (let i = 0; i <= steps; i++) {
-    const t = (i / steps) * loops * Math.PI * 2;
-    const k = (1 - i / steps) * a; // loops relax as they go, and as the hand pulls
-    const x = 10 + i * 3.4 - 26 * k * Math.sin(t);
-    const y = 42 - 28 * k * Math.cos(t) + Math.sin(i * 0.7) * 2 * k;
-    pts.push(`${x.toFixed(1)} ${y.toFixed(1)}`);
+  const clamp = (v: number) => Math.max(0, Math.min(1, v));
+  for (let i = 0; i <= N; i++) {
+    const t = i / N;
+    const th = t * loops * Math.PI * 2 + Math.sin(t * 13) * 0.6;
+    const r = 36 * (0.62 + 0.38 * Math.sin(t * 17.3 + 1.1)) * (0.85 + 0.15 * Math.sin(t * 41));
+    const ox = Math.sin(t * 5.1) * 95 + Math.cos(t * 9.7) * 28;
+    const oy = Math.cos(t * 4.3) * 8 + Math.sin(t * 11.2) * 5;
+    let kx = cx + ox + r * 1.45 * Math.cos(th);
+    let ky = cy + oy + r * Math.sin(th);
+    // ease the last part of the knot out to the right, toward the straight line
+    const exit = clamp((t - 0.86) / 0.14);
+    const e = exit * exit * (3 - 2 * exit);
+    kx = kx + (400 + 60 * exit - kx) * e;
+    ky = ky + (41 - ky) * e;
+    const sx = 10 + t * 410, sy = 41;
+    const k = clamp(a * 1.5 - t * 0.5);
+    const s = k * k * (3 - 2 * k);
+    pts.push(`${(sx + (kx - sx) * s).toFixed(1)} ${(sy + (ky - sy) * s).toFixed(1)}`);
   }
-  const endX = 10 + steps * 3.4;
   const pull = (1 - a) * 46;
-  return `M${pts.join(" L")} C ${endX + 120} 44, ${endX + 360} 38, ${(990 + pull).toFixed(1)} 41`;
+  return `M${pts.join(" L")} C 560 44, 800 38, ${(990 + pull).toFixed(1)} 41`;
 }
 
 // Drawn around its grip: the index curls into a loop at (0, 4) and the thread ends inside it.

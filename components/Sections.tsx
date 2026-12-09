@@ -70,7 +70,6 @@ export function Contact() {
               <a key={l.label} href={l.href} target="_blank" rel="noreferrer">{l.label} ↗</a>
             ))}
           </div>
-          <a href="https://www.streamlinehq.com/icons/streamline-freehand" target="_blank" rel="noreferrer">Icons by Streamline</a>
           <a href="#top">Back to top ↑</a>
         </footer>
       </div>

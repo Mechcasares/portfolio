@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { site } from "@/content/site";
-import { FreehandIcon } from "./FreehandIcon";
+import { DoodleIcon } from "./DoodleIcon";
 import { Circled } from "./hand";
 
 export function Path() {
@@ -29,7 +29,7 @@ export function Path() {
             <span className="ch-tape" aria-hidden="true" />
             <span className="ch-era">{c.era}</span>
             <h4 className="ch-name">{c.now ? <Circled seed={11} delay={0.6}>{c.stage}</Circled> : c.stage}</h4>
-            <FreehandIcon name={c.art} className="ch-art" delay={0.2 + i * 0.08} />
+            <DoodleIcon name={c.art} className="ch-art" delay={0.2 + i * 0.08} />
             <p className="ch-body">{c.body}</p>
             <span className="ch-adds">+ {c.adds}</span>
           </motion.li>
