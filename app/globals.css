@@ -66,7 +66,9 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  /* Paper under everything: a soft relief tile, very faint. The fine grain sits on top (.paper). */
+  background: var(--bg) url("/textures/paper.svg") repeat;
+  background-size: 640px 640px;
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -1328,18 +1330,20 @@ div:has(> #work) + .section { padding-block-start: 0; }
 .taped::before { top: -11px; left: 22px; transform: rotate(-7deg); }
 .taped::after { top: -9px; right: 26px; transform: rotate(6deg); }
 
-/* Organic shapes breaking the rectangles */
+/* The portrait is taped into the notebook, like everything else on these pages */
 .about-photo::before {
   content: "";
   position: absolute;
-  z-index: -1;
-  width: 62%;
-  aspect-ratio: 1;
-  left: -12%;
-  bottom: -14%;
-  background: var(--warm);
-  opacity: 0.85;
-  border-radius: 58% 42% 55% 45% / 45% 55% 45% 55%;
+  z-index: 3;
+  top: -12px;
+  left: 50%;
+  width: 34%;
+  height: 26px;
+  background: color-mix(in srgb, var(--warm) 55%, transparent);
+  mix-blend-mode: multiply;
+  transform: translateX(-50%) rotate(-4deg);
+  clip-path: polygon(1% 8%, 99% 0, 100% 92%, 0 100%);
+  pointer-events: none;
 }
 .about-photo { isolation: isolate; }
 
