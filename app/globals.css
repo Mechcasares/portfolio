@@ -2065,3 +2065,9 @@ body::before { opacity: 0.5; background-size: cover; filter: grayscale(1); }
 .contact-row .hand-arrow { margin-bottom: 10px; }
 .process-note { max-width: 32ch; }
 @media (max-width: 719px) { .contact-row .hand-arrow { display: none; } }
+/* Mobile: the role line wraps as text, so the dot stays with the words */
+@media (max-width: 719px) {
+  .hero-role { display: block; }
+  .hero-role .dot { display: inline-block; margin-right: 8px; vertical-align: 0.12em; }
+  .hero-role-sep { margin: 0 6px; }
+}

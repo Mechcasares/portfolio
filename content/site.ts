@@ -25,11 +25,11 @@ export const site = {
   links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/mercedescasares" }],
 
   hero: {
-    title: "I untangle *complicated* products.",
-    // The highlighted word cycles through these after the first one
-    words: ["messy", "confusing", "cluttered", "overloaded"],
+    title: "I untangle *crypto* products.",
+    // The word walks through real work (Ping, Eden, CFY) and stops on the last one
+    words: ["workplace", "retail AI", "complicated"],
     supporting:
-      "I studied **communication** and learned to **code**. Product design lets me use both to make **hard things easy to use**.",
+      "Hi, I’m Mercedes. I make **hard things easy to use**, from sending money to booking a desk.",
   },
 
   obvious: {

@@ -5,25 +5,31 @@ import { useEffect, useState } from "react";
 // The hero's moving word. Server render is the real text, and screen readers
 // always get the real title.
 
-/** One word that keeps changing: it is wiped out and the next one is written in, underlined. */
+/** One word that changes a few times: it is wiped out and the next one is written in, underlined. It stops on the last word. */
 type Phase = "shown" | "erase" | "write";
-function CyclingWord({ words, className = "", hold = 3200 }: { words: string[]; className?: string; hold?: number }) {
+function CyclingWord({ words, className = "", hold = 2200 }: { words: string[]; className?: string; hold?: number }) {
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState<Phase>("shown");
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || words.length < 2) return;
+    if (words.length < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setI(words.length - 1);
+      return;
+    }
     let id = 0;
+    let cur = 0;
     const wait = (ms: number, fn: () => void) => { id = window.setTimeout(fn, ms); };
     const cycle = () => {
       if (document.hidden) return wait(hold, cycle);
       setPhase("erase");
       wait(450, () => {
-        setI((n) => (n + 1) % words.length);
+        cur += 1;
+        setI(cur);
         setPhase("write");
         wait(1000, () => {
           setPhase("shown");
-          wait(hold, cycle);
+          if (cur < words.length - 1) wait(hold, cycle);
         });
       });
     };
@@ -40,7 +46,8 @@ function CyclingWord({ words, className = "", hold = 3200 }: { words: string[]; 
 
 /** The hero title. Only the *word* moves: it cycles through a few ways to say complicated. */
 export function ScrambleTitle({ text, words }: { text: string; words: string[] }) {
-  const plain = text.replace(/\*/g, "");
+  // Screen readers get the sentence the animation lands on.
+  const plain = text.replace(/\*[^*]+\*/, words.length ? words[words.length - 1] : "$&").replace(/\*/g, "");
   const parts = text.split(/(\*[^*]+\*)/);
   return (
     <span className="scr-title">
