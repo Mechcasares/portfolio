@@ -20,8 +20,8 @@ const CW = X1 - X0;
 const CH = Y1 - Y0;
 
 const structure = [
-  roughRect(X0 + 4, Y0 + 4, CW - 8, CH - 8, 10, 6),
-  roughRect(205, 85, 560, 603, 12, 6),
+  roughRect(X0 + 6, Y0 + 6, CW - 12, CH - 12, 10, 2),
+  roughRect(205, 85, 560, 603, 12, 2),
   roughLine(770, 10, 770, 710, 13, 3),
   roughLine(206, 30, 290, 30, 14, 2),
 ];
@@ -32,8 +32,8 @@ const details = [
   roughLine(317, 117, 362, 117, 51, 1),
   roughLine(391, 117, 447, 117, 52, 1),
   roughLine(230, 139, 295, 140, 53, 1),
-  roughRect(231, 168, 255, 32, 54, 3),
-  roughRect(499, 168, 82, 32, 55, 3),
+  roughRect(231, 168, 255, 32, 54, 1),
+  roughRect(499, 168, 82, 32, 55, 1),
   // table
   roughLine(232, 226, 760, 226, 56, 1.5),
   ...[264, 310, 356, 402, 448, 494, 539, 584].map((y, i) =>
@@ -46,7 +46,7 @@ const details = [
   roughLine(898, 340, 1026, 340, 84, 1),
   roughLine(858, 358, 1036, 358, 85, 1),
   roughLine(898, 376, 994, 376, 86, 1),
-  roughRect(848, 478, 198, 32, 87, 3),
+  roughRect(848, 478, 198, 32, 87, 1),
 ];
 
 // Red pen: circle the success state, point at it, point at the table.
@@ -139,11 +139,14 @@ export function Process() {
               </motion.div>
               <div className="process-frame" style={{ aspectRatio: `${CW} / ${CH}` }}>
                 <svg className="sketch" viewBox={`${X0} ${Y0} ${CW} ${CH}`} aria-hidden="true">
-                  <Group paths={structure} progress={p} from={0} to={0.12} className="pencil" width={2.6} />
-                  <Group paths={details} progress={p} from={0.08} to={0.3} className="pencil" width={2} />
+                  {/* Same marker weight as the Streamline Freehand icons. */}
+                  <g>
+                  <Group paths={structure} progress={p} from={0} to={0.12} className="pencil" width={3.6} />
+                  <Group paths={details} progress={p} from={0.08} to={0.3} className="pencil" width={3} />
                   <motion.g className="pen" style={{ opacity: notesOpacity }}>
-                    <Group paths={notes} progress={p} from={0.26} to={0.4} className="pen" width={3.2} />
+                    <Group paths={notes} progress={p} from={0.26} to={0.4} className="pen" width={4.2} />
                   </motion.g>
+                  </g>
                 </svg>
 
                 <motion.div className="process-shot" style={{ clipPath }}>
