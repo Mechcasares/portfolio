@@ -55,6 +55,42 @@ const raw: Record<string, string> = {
   product: "M24 8 C 16.5 8 12.5 14 14 20 C 15 24 18.5 26 18.5 31 L29.5 31 C 29.5 26 33 24 34 20 C 35.5 14 31.5 8 24 8 M19 35 L29 35 M20.5 39.5 L27.5 39.5 M24 2 L24 4.5 M10 6 L12 8 M38 6 L36 8 M5 17 L8 17.5 M43 17 L40 17.5",
 };
 
+// Flat color areas drawn under the line, like a marker fill that misses the edge a little
+const fills: Record<string, string> = {
+  talk: "M11 9.5 L37 9.5 L38.5 28 L21 30 L14 36 L14.5 30 L10 29.5 Z",
+  screen: "M8 10 L40 10 L40 30 L8 30 Z",
+  code: "M7.5 10.5 L40.5 10.5 L40.5 15 L7.5 15 Z",
+  wire: "M12 22 L19 22 L19 33 L12 33 Z",
+  product: "M24 9.5 C 17.5 9.5 14 15 15.5 20 C 16.5 23.5 19.5 25.5 20 29.5 L28 29.5 C 28.5 25.5 31.5 23.5 32.5 20 C 34 15 30.5 9.5 24 9.5 Z",
+  ui: "M23.5 21.5 L37 27 L31 29.5 L28.5 35.5 Z",
+};
+
+// An organic blob behind each icon: a closed curve through jittered points on a circle
+function blob(seed: number): string {
+  let s = seed;
+  const rnd = () => {
+    s = (s * 9301 + 49297) % 233280;
+    return s / 233280;
+  };
+  const n = 7;
+  const pts = Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * Math.PI * 2 + rnd() * 0.4;
+    const r = 18 + rnd() * 5;
+    return [26 + Math.cos(a) * r * 1.05, 26 + Math.sin(a) * r * 0.95];
+  });
+  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C ${c1[0].toFixed(1)} ${c1[1].toFixed(1)}, ${c2[0].toFixed(1)} ${c2[1].toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d + " Z";
+}
+
+export const doodleFills = fills;
+export const doodleBlobs: Record<string, string> = Object.fromEntries(Object.keys(raw).map((k, i) => [k, blob(31 + i * 17)]));
+
 export const doodles: Record<string, string> = Object.fromEntries(
   Object.entries(raw).map(([k, d], i) => [k, wobble(d, 7 + i * 13)]),
 );

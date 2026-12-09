@@ -1866,7 +1866,7 @@ body::before {
 
 /* Folded white paper: a whiter page, the creases do the work */
 :root { --bg: #faf7f2; }
-body::before { opacity: 0.85; background-size: cover; filter: grayscale(1); }
+body::before { opacity: 0.5; background-size: cover; filter: grayscale(1); }
 .process .pencil, .pencil { color: var(--ink); }
 
 /* Doodle icons: one pen, one ink */
@@ -1876,3 +1876,12 @@ body::before { opacity: 0.85; background-size: cover; filter: grayscale(1); }
 /* Contact: the address underline is ink, not grey */
 .contact .contact-address { border-color: var(--ink); text-decoration-color: var(--ink); }
 .ch-art { width: 50px; height: 50px; margin: 10px 0 8px -4px; }
+
+/* Doodle icons, in the spirit of a marker sketch: a soft blob behind, a flat fill, one ink line */
+:root { --blob: #fbd94a; --fill: #fffaf1; }
+.doodle-blob { fill: var(--blob); }
+.doodle-fill { fill: var(--fill); }
+.fh-icon svg { overflow: visible; }
+/* On the yellow notes the blob turns to paper and the fill to yellow */
+.ch { --blob: #fffaf1; --fill: #fffaf1; }
+.ch--now { --blob: #fbd94a; --fill: #fffaf1; }
