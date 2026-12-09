@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { ease } from "./motion";
 import { site } from "@/content/site";
-import { Scramble } from "./Scramble";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -27,7 +26,7 @@ export function Nav() {
     >
       <nav className="container nav-inner" aria-label="Main">
         <Link href="/" className="nav-name">
-          <Scramble text={site.name} className="nav-sign" duration={600} />
+          <span className="nav-sign">{site.name}</span>
         </Link>
         <div className="nav-links">
           <Link className="nav-link" href="/#work">Work</Link>

@@ -3,6 +3,7 @@ import { Tangle } from "./Tangle";
 import { Enter } from "./motion";
 import { ScrambleTitle } from "./Scramble";
 import { Rich } from "./Rich";
+import { HeroCollage } from "./HeroCollage";
 
 export function Hero() {
   return (
@@ -16,6 +17,7 @@ export function Hero() {
         <span className="hero-role-where">{site.location}</span>
       </Enter>
 
+      <HeroCollage />
       <h1 id="hero-title" className="hero-title">
         <ScrambleTitle text={site.hero.title} />
       </h1>

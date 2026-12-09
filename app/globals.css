@@ -1,11 +1,12 @@
-/* Mansalva (SIL OFL), self hosted. One weight: declared for every weight so bold is never faked. */
+/* Nanum Pen Script (SIL OFL), self hosted: a thin, tall pen hand. It runs small, so it is
+   scaled up, and declared for every weight so bold is never faked. */
 @font-face {
   font-family: "Hand";
-  src: url("/fonts/mansalva.woff2") format("woff2");
+  src: url("/fonts/nanum-pen-script.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
-  size-adjust: 104%;
+  size-adjust: 125%;
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -21,18 +22,27 @@
   --line: #e1ded6;
   --line-strong: #cbc7bd;
   --canvas: #e8e5de;
-  /* Two inks: pencil for sketches, a red pen for the human layer. */
-  --pen: #9b1c2e;
+  /* Two inks: pencil for sketches, a pink pen for the human layer. */
+  --pen: #c92a62;
   --pen-soft: color-mix(in srgb, var(--pen) 10%, var(--bg));
-  /* Second accent: a warm saffron, used like a highlighter and for stickers. */
-  --warm: #efa93b;
-  --warm-soft: rgba(239, 169, 59, 0.36);
+  /* Second accent: sticky note yellow, with a soft pink partner. */
+  --warm: #f2c440;
+  --warm-soft: rgba(242, 196, 64, 0.5);
+  --pink-soft: rgba(244, 160, 194, 0.55);
+  --note-yellow: #f8dc80;
+  --note-pink: #f7c3d6;
+  /* Clear tape: translucent, faint fibers, torn ends. */
+  --tape-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(226, 222, 212, 0.58)), repeating-linear-gradient(90deg, rgba(120, 112, 96, 0.05) 0 1px, transparent 1px 4px);
+  --tape-clip: polygon(0 6%, 2.5% 0, 97% 2%, 100% 10%, 98% 24%, 100% 38%, 97.5% 52%, 100% 66%, 98% 80%, 100% 94%, 96% 100%, 3% 98%, 0 88%, 2% 74%, 0 60%, 2.5% 46%, 0 32%, 2% 18%);
   --pencil: #57544d;
   --accent: var(--pen);
 
   --font-sans: "Inter Tight Variable", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
-  /* Two typefaces: Inter Tight for everything structural, Mansalva for the hand. */
-  --font-label: var(--font-sans);
+  /* Inter Tight for text and UI, Newsreader for headlines, Nanum Pen Script for the hand. */
+  /* Typewriter labels, like the fields on an index card */
+  --font-label: "Courier Prime", ui-monospace, monospace;
+  /* Headlines: a sturdy serif, so the hand and the type feel like one page. */
+  --font-serif: "Newsreader Variable", Georgia, serif;
   --font-hand: "Hand", "Bradley Hand", cursive;
 
   --gutter: 16px;
@@ -127,9 +137,9 @@ ul, ol { list-style: none; }
   font-family: var(--font-label);
   font-size: 11.5px;
   line-height: 1.4;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  font-weight: 560;
+  font-weight: 400;
 }
 
 .muted { color: var(--muted); }
@@ -282,9 +292,8 @@ ul, ol { list-style: none; }
 .scr { position: relative; display: inline-block; white-space: nowrap; }
 .scr-ghost { visibility: hidden; }
 .scr-live { position: absolute; left: 0; top: 0; }
-.scr-title { cursor: default; }
 /* A word in the title set by hand, in the pen */
-.word--hand { font-family: var(--font-hand); font-weight: 400; letter-spacing: 0; color: var(--pen); font-size: 1.04em; display: inline-block; transform: rotate(-2deg); padding: 0 0.04em; }
+.word--hand { font-family: var(--font-hand); font-weight: 400; letter-spacing: 0; color: var(--pen); font-size: 1.05em; display: inline-block; transform: rotate(-2deg); padding: 0 0.04em; text-decoration: underline; text-decoration-color: var(--warm); text-decoration-thickness: 0.05em; text-underline-offset: 0.08em; }
 .word-mask {
   display: inline-block;
   overflow: hidden;
@@ -1138,17 +1147,19 @@ body::before {
    Keywords: bold + a quick highlighter stroke
    ───────────────────────────────────────────────────────────── */
 .kw {
-  font-weight: 620;
+  font-weight: 600;
   color: var(--ink);
-  background-image: linear-gradient(100deg, transparent 0.2em, var(--warm-soft) 0.3em, var(--warm-soft) calc(100% - 0.3em), transparent calc(100% - 0.15em));
-  background-size: 100% 0.5em;
-  background-position: 0 88%;
+  /* A highlighter stroke with ragged ends, yellow or pink, as if summarizing the page */
+  background-image: var(--hl, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath fill='%23f5cf55' d='M3 4.5 C 22 3%2C 58 2.2%2C 97.5 3.4 L 99.5 6 L 98 9.5 L 99.6 13 L 97 16.8 C 66 18.2%2C 30 18%2C 2.4 17.2 L 0.6 13.5 L 2.2 10 L 0.4 6.8 Z'/%3E%3C/svg%3E"));
+  background-size: 100% 82%;
+  background-position: 0 62%;
   background-repeat: no-repeat;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  padding: 0 0.12em;
-  margin: 0 -0.08em;
+  padding: 0 0.22em;
+  margin: 0 -0.1em;
 }
+.kw--pink { --hl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath fill='%23f6a9c7' d='M1.8 3.2 C 30 2.4%2C 66 3.4%2C 98.2 4.2 L 99.4 8 L 97.8 11.6 L 99.2 15.4 L 96.4 17.6 C 64 18.6%2C 28 17.4%2C 3 16.4 L 0.5 12.6 L 2.4 9 L 0.8 5.4 Z'/%3E%3C/svg%3E"); }
 .cs-list .kw, .process-step .kw, .story-summary .kw { font-weight: 600; }
 
 /* ─────────────────────────────────────────────────────────────
@@ -1211,10 +1222,9 @@ body::before {
   left: clamp(14px, 2.2vw, 30px);
   width: 196px;
   height: 30px;
-  background: color-mix(in srgb, var(--warm) 50%, transparent);
-  mix-blend-mode: multiply;
+  background: var(--tape-bg);
   transform: rotate(-2.5deg);
-  clip-path: polygon(1% 8%, 99% 0, 100% 92%, 0 100%);
+  clip-path: var(--tape-clip);
 }
 .cs-context-label {
   position: absolute;
@@ -1245,7 +1255,7 @@ body::before {
   letter-spacing: -0.015em;
   color: var(--ink);
 }
-.cs-context-grid .kw { background-size: 100% 0.42em; }
+
 @media (max-width: 859px) {
   .cs-context-grid { grid-template-columns: 1fr 1fr; row-gap: 20px; }
   .cs-context-item:nth-child(3) { padding-left: 0; border-left: 0; }
@@ -1288,8 +1298,8 @@ body::before {
   z-index: 3;
   width: 92px;
   height: 26px;
-  background: color-mix(in srgb, var(--warm) 55%, transparent);
-  mix-blend-mode: multiply;
+  background: var(--tape-bg);
+  clip-path: var(--tape-clip);
   pointer-events: none;
 }
 .taped::before { top: -11px; left: 22px; transform: rotate(-7deg); }
@@ -1303,11 +1313,10 @@ body::before {
   top: -12px;
   left: 50%;
   width: 34%;
-  height: 26px;
-  background: color-mix(in srgb, var(--warm) 55%, transparent);
-  mix-blend-mode: multiply;
+  height: 28px;
+  background: var(--tape-bg);
   transform: translateX(-50%) rotate(-4deg);
-  clip-path: polygon(1% 8%, 99% 0, 100% 92%, 0 100%);
+  clip-path: var(--tape-clip);
   pointer-events: none;
 }
 .about-photo { isolation: isolate; }
@@ -1654,7 +1663,7 @@ body::before {
   align-items: flex-start;
   min-height: 260px;
   padding: 26px 18px 18px;
-  background: #f7d98c;
+  background-color: var(--note-yellow);
   background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 45%);
   box-shadow: 0 1px 1px rgba(20, 20, 19, 0.08), 0 14px 20px -14px rgba(20, 20, 19, 0.32);
   rotate: var(--tilt, 0deg);
@@ -1665,17 +1674,17 @@ body::before {
 .ch:nth-child(3) { --tilt: -1deg; }
 .ch:nth-child(4) { --tilt: 2deg; translate: 0 8px; }
 .ch:nth-child(5) { --tilt: -1.5deg; }
+.ch:nth-child(even) { background-color: var(--note-pink); }
 .ch--now { background-color: #fbf9f4; }
 .ch-tape {
   position: absolute;
   top: -11px;
   left: 50%;
   width: 46%;
-  height: 22px;
-  background: rgba(236, 232, 222, 0.82);
-  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.1);
+  height: 24px;
+  background: var(--tape-bg);
   transform: translateX(-50%) rotate(-3deg);
-  clip-path: polygon(2% 10%, 98% 0, 100% 90%, 0 100%);
+  clip-path: var(--tape-clip);
 }
 .ch:nth-child(even) .ch-tape { transform: translateX(-50%) rotate(4deg); }
 .ch-era { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-2); }
@@ -1712,3 +1721,124 @@ body::before {
   .ch { scroll-snap-align: start; }
 }
 .about-more { margin-top: 28px; }
+
+/* ─────────────────────────────────────────────────────────────
+   Headlines in the serif
+   ───────────────────────────────────────────────────────────── */
+.hero-title,
+.story-title,
+.contact-mail,
+.cs-title,
+.cs-quote,
+.cs-next-title,
+.stat-value,
+.now-title,
+.obvious-text h3,
+.process-step h3,
+.brief2-value,
+.shipped li {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.hero-title { letter-spacing: -0.03em; }
+
+/* ─────────────────────────────────────────────────────────────
+   Collage: kraft paper, index cards, clips. Grainy, a little analog.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --kraft-pink: #d98096;
+  --kraft-yellow: #e8cd78;
+  --card: #f7f4ec;
+  --card-rule: #b9c7b5;
+  --oxblood: #7d1f2c;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.12 0 0 0 0 0.1 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero { position: relative; }
+.collage {
+  position: absolute;
+  top: clamp(40px, 6vw, 96px);
+  right: max(24px, calc((100vw - 1400px) / 2 + 24px));
+  width: min(40vw, 560px);
+  height: 540px;
+  pointer-events: none;
+}
+.collage-layer { position: absolute; will-change: transform; }
+.collage-card { left: 0; top: 70px; width: 72%; z-index: 1; }
+.collage-photo { right: 0; top: 0; width: 34%; z-index: 3; }
+.collage-shot { left: 12%; top: 330px; width: 42%; z-index: 2; }
+.collage-note { right: 6%; top: 300px; z-index: 4; }
+
+.index-card {
+  position: relative;
+  background-color: var(--card);
+  background-image: var(--grain), repeating-linear-gradient(180deg, transparent 0 37px, var(--card-rule) 37px 38px);
+  background-position: 0 0, 0 40px;
+  padding: 18px 22px 26px;
+  transform: rotate(-3deg);
+  box-shadow: 0 1px 1px rgba(40, 30, 20, 0.1), 0 14px 30px -14px rgba(60, 40, 30, 0.35);
+}
+.ic-head {
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 11px;
+  color: #4d6a4c;
+  text-align: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--card-rule);
+  margin-bottom: 10px;
+}
+.ic-label { font-family: var(--font-sans); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #7d8c7a; margin-top: 8px; }
+.ic-hand { font-family: var(--font-hand); font-size: 40px; line-height: 1; color: var(--oxblood); transform: rotate(-2deg); margin: 2px 0 4px 18px; }
+.ic-type { font-family: var(--font-label); font-size: 14px; line-height: 1.35; color: var(--oxblood); }
+.ic-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border-top: 1px solid var(--card-rule); margin-top: 10px; }
+
+.scrap { position: relative; background: #fff; padding: 7px; box-shadow: 0 1px 1px rgba(40, 30, 20, 0.12), 0 16px 28px -14px rgba(60, 40, 30, 0.45); }
+.scrap img { display: block; width: 100%; height: auto; filter: saturate(0.9) contrast(1.02); }
+.scrap::after { content: ""; position: absolute; inset: 7px; background: var(--grain); opacity: 0.35; mix-blend-mode: multiply; pointer-events: none; }
+.scrap--photo { transform: rotate(5deg); }
+.scrap--photo img { aspect-ratio: 4 / 5; object-fit: cover; }
+.scrap--shot { transform: rotate(-6deg); padding: 0; }
+.scrap--shot::after { inset: 0; }
+.clip {
+  position: absolute;
+  top: -26px;
+  left: 18%;
+  width: 18px;
+  height: 58px;
+  z-index: 2;
+  border: 2px solid #9a9a9a;
+  border-radius: 9px;
+  transform: rotate(-8deg);
+  box-shadow: 1px 1px 0 rgba(255, 255, 255, 0.6) inset, 1px 2px 2px rgba(0, 0, 0, 0.12);
+}
+.clip::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  top: 8px;
+  bottom: 4px;
+  border: 2px solid #9a9a9a;
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+}
+.collage-hand { font-family: var(--font-hand); font-size: 30px; color: var(--pen); transform: rotate(-6deg); display: flex; align-items: flex-end; gap: 4px; white-space: nowrap; }
+.collage-arrow { width: 46px; height: 32px; fill: none; stroke: var(--pen); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; order: -1; transform: translateY(-16px); }
+@media (max-width: 1099px) { .collage { display: none; } }
+
+/* Contact sits on a sheet of dusty pink kraft */
+.contact {
+  position: relative;
+  background-color: var(--kraft-pink);
+  background-image: var(--grain);
+  border-top: 0;
+  --ink-2: #3a1a20;
+  --muted: #5e2a35;
+  --faint: #7d3c4a;
+  --line: rgba(90, 30, 40, 0.25);
+}
+.contact .contact-mail { color: var(--oxblood); }
+.contact { --pen: var(--oxblood); }
+.contact-lead { color: var(--oxblood); }

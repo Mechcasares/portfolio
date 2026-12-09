@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 // Text scramble: letters shuffle through random glyphs and settle left to right.
-// Plays on mount (optional) and again on hover. Server render is the real text,
+// Plays once on mount. Server render is the real text,
 // and screen readers always get the real text.
 
 const GLYPHS = "abcdefghijklmnopqrstuvwxyz#%&*+=?/<>";
@@ -55,25 +55,14 @@ function Slot({ real, live, className = "" }: { real: string; live: string; clas
   );
 }
 
-/** A single run of scrambling text, replayed on hover. */
-export function Scramble({ text, className, onMount, delay, duration }: { text: string; className?: string; onMount?: boolean; delay?: number; duration?: number }) {
-  const { out, play } = useScramble(text, { onMount, delay, duration });
-  return (
-    <span className={className} onMouseEnter={play}>
-      <span className="sr-only">{text}</span>
-      <Slot real={text} live={out} />
-    </span>
-  );
-}
-
-/** A title that scrambles in on load and again on hover. *word* is set by hand. */
+/** A title that scrambles in once, quickly, on load. *word* is set by hand. */
 export function ScrambleTitle({ text, delay = 0.2 }: { text: string; delay?: number }) {
   const plain = text.replace(/\*/g, "");
-  const { out, play } = useScramble(plain, { onMount: true, delay, duration: 1100 });
+  const { out } = useScramble(plain, { onMount: true, delay, duration: 700 });
   const words = text.split(" ");
   let offset = 0;
   return (
-    <span className="scr-title" onMouseEnter={play}>
+    <span className="scr-title">
       <span className="sr-only">{plain}</span>
       {words.map((w, i) => {
         const hand = /^\*.*\*[.,]?$/.test(w);
