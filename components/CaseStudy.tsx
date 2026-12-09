@@ -226,7 +226,7 @@ export function CaseStudy({ project }: { project: Project }) {
 
       <section className="container cs-context" aria-label={`${project.title} in short`}>
         <Reveal className="brief2">
-          <p className="code-label">// in short</p>
+          <p className="code-label">In short</p>
           <div className="brief2-grid">
             <dl className="brief2-rows">
               <div><dt>Role</dt><dd>{plain(project.roleDetail)}</dd></div>

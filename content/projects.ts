@@ -80,16 +80,16 @@ export const projects: Project[] = [
     title: "Ping",
     category: "Fintech / Crypto",
     summary:
-      "Crypto felt like a technical decision. I turned it into **guided, bank like flows** on one design system. Ping grew to **20k+ users** and **$10M+ a month**.",
+      "Crypto felt too technical for most people. I designed **step by step flows** that feel like a regular bank. Ping grew to **20k+ users** and **$10M+ a month**.",
     year: "2024 to 2026",
     role: "Product Designer",
     company: "Settle Network",
     tags: ["Product Design", "Design Systems", "Fintech", "Mobile & Desktop"],
     layout: "feature",
     note: "20k+ users, $10M+ a month",
-    roleDetail: "End to end product design. Led the design system with a founder",
-    complexity: "Crypto rules nobody asked to learn, across three platforms",
-    approach: "Guided flows, familiar banking patterns and one design system",
+    roleDetail: "Designed the product end to end. Built the design system with a founder",
+    complexity: "Crypto rules nobody wants to learn, on three platforms",
+    approach: "Step by step flows, banking patterns people know and one design system",
     scope: ["End to end product design", "Design system (co led)", "Brand to product identity", "Mobile, desktop and web"],
     outcomes: [
       { value: "20k+", label: "users" },
@@ -115,17 +115,17 @@ export const projects: Project[] = [
       {
         id: "context",
         title: "Context",
-        lead: "Ping wanted crypto to feel as familiar as a regular bank account.",
+        lead: "Ping wanted crypto to feel like a regular bank account.",
         mark: "bank account",
         body: [
-          "Ping is Settle’s crypto payments platform: one account to **send, receive and manage money** across fiat and crypto, for freelancers and contractors across **Latin America**.",
-          "I joined as Product Designer and owned the experience **end to end**, across mobile, desktop and web.",
+          "Ping is Settle’s payments app. Freelancers and contractors in **Latin America** use one account to **send, receive and manage money** in regular currency and crypto.",
+          "I joined as Product Designer and owned the experience **end to end** on mobile, desktop and web.",
         ],
         blocks: [
           {
             kind: "image",
             image: { src: ping("wallets-dashboard.png"), alt: "Ping wallets dashboard", width: 883, height: 568, fit: "contain" },
-            caption: "fiat + stablecoins, all in one view",
+            caption: "regular money + stablecoins in one view",
             placement: "inset-right",
             tape: true,
           },
@@ -134,27 +134,27 @@ export const projects: Project[] = [
       {
         id: "problem",
         title: "Problem",
-        lead: "For most people, crypto still feels like a technical decision.",
-        mark: "technical decision",
+        lead: "For most people, crypto still feels too technical.",
+        mark: "too technical",
         body: [
-          "Wallets, networks, conversions and fees are **rules people never asked to learn**. Sending an invoice or receiving a payment had to feel **accessible and trustworthy**, because it’s real money on the other side.",
+          "Wallets, networks, conversions and fees are **rules nobody wants to learn**. Sending an invoice or getting paid had to feel **easy and safe**, because it’s real money.",
         ],
       },
       {
         id: "complexity",
         title: "Complexity",
-        lead: "Simple on top, real technical complexity underneath.",
-        mark: "real technical complexity",
+        lead: "Simple on the surface, complex underneath.",
+        mark: "complex underneath",
         body: [
-          "The product had to **simplify that complexity** without hiding **clarity and control**: people still needed to know what they were sending, how and what the other side would receive.",
-          "And we started from a brandbook that had to become a **product identity** holding together across **three platforms**. Not a style guide that only looked good in a deck.",
-          "I joined without much of a crypto background, so Ping became my **crash course**: how wallets differ, how networks actually behave, what dozens of payment apps can and can’t do.",
+          "We had to make it simple **without hiding the details**. People still needed to see what they were sending, how and what the other person would get.",
+          "We also started from a brandbook. It had to become a **product identity** that worked on **three platforms**.",
+          "I didn’t know much about crypto when I joined, so I **learned fast**: how wallets differ, how networks work and what other payment apps do well.",
         ],
       },
       {
         id: "thinking",
         title: "Thinking",
-        lead: "Tell every unfamiliar action like a story, one step at a time.",
+        lead: "Guide people through anything new, one step at a time.",
         mark: "one step at a time",
         blocks: [
           {
@@ -162,15 +162,15 @@ export const projects: Project[] = [
             items: [
               {
                 title: "Guided flows",
-                body: "Invoicing, payments and currency conversion broken into steps, so no moment felt like a **technical decision** the user wasn’t ready to make.",
+                body: "Invoices, payments and currency conversion split into small steps, so nobody had to make a **technical decision** they weren’t ready for.",
               },
               {
                 title: "Money at a glance",
-                body: "Balances and activity had to **read clearly and instantly**, even for someone who’d never touched crypto.",
+                body: "Balances and activity had to be **easy to read right away**, even for someone new to crypto.",
               },
               {
                 title: "Speed & reliability",
-                body: "Treated as **design requirements** at every touchpoint, not as extras.",
+                body: "Fast and reliable on every screen. We treated both as **design requirements**.",
               },
             ],
           },
@@ -179,16 +179,16 @@ export const projects: Project[] = [
       {
         id: "design",
         title: "Design",
-        lead: "Familiar patterns for unfamiliar money.",
+        lead: "Familiar patterns for a new kind of money.",
         body: [
-          "Invoices, activity, buy, sell, deposit, withdraw and swap live in **one consistent structure**, with the balance always visible. Confirmations spell out exactly **what was sent, to whom and for how much**.",
-          "I led the **design system** together with one of the founders, turning the brandbook into layouts, hierarchy and UI patterns that support people rather than test them.",
+          "Invoices, activity, buy, sell, deposit, withdraw and swap share **one structure**, and the balance is always on screen. Confirmations say exactly **what you sent, to who and how much**.",
+          "I led the **design system** with one of the founders. We turned the brandbook into layouts, hierarchy and UI patterns that help people get things done.",
         ],
         blocks: [
           {
             kind: "image",
             image: { src: ping("invoice-sent-clean.png"), alt: "Ping invoice sent confirmation", width: 924, height: 704, fit: "contain" },
-            caption: "what was sent, to who, how much. no guessing",
+            caption: "what you sent, to who and how much",
           },
           {
             kind: "image",
@@ -200,17 +200,17 @@ export const projects: Project[] = [
               { src: ping("icon-sheet.webp"), alt: "Ping icon sheet", width: 962, height: 1038 },
               { src: ping("color-palette.webp"), alt: "Ping color palette", width: 1236, height: 1241 },
             ],
-            caption: "icons + colour live in the system, not in a deck",
+            caption: "icons and colors live in the system",
           },
         ],
       },
       {
         id: "result",
         title: "Result",
-        lead: "One platform, one system, ready for launch on mobile, desktop and web.",
+        lead: "One platform and one system, ready to launch on mobile, desktop and web.",
         mark: "one system",
         body: [
-          "Managing money across fiat and crypto finally felt **simple, secure and familiar**. And the product did **better than expected**.",
+          "Moving money between regular currency and crypto felt **simple and familiar**. And the product did **better than we expected**.",
         ],
         blocks: [
           {
@@ -225,11 +225,11 @@ export const projects: Project[] = [
             kind: "composite",
             main: { src: ping("wallets-dashboard.png"), alt: "Ping desktop wallets", width: 883, height: 568 },
             overlay: { src: ping("mobile-wallet.png"), alt: "Ping mobile wallet", width: 375, height: 740 },
-            caption: "same system, desktop and mobile",
+            caption: "same system on desktop and mobile",
           },
           {
             kind: "quote",
-            text: "I loved digging into that world and smoothing out its rough edges for the people using it.",
+            text: "I loved learning that world and making it easier for the people who use it.",
           },
         ],
       },
@@ -241,7 +241,7 @@ export const projects: Project[] = [
     title: "Eden",
     category: "B2B SaaS / Workplace",
     summary:
-      "Hybrid offices had gone back to spreadsheets. I gave each job **its own flow** and rebuilt the navigation. **Adoption went up.**",
+      "Hybrid offices were back on spreadsheets. I gave each task **its own flow** and rebuilt the navigation. **Adoption went up.**",
     year: "2023",
     role: "Product Designer",
     company: "Eden",
@@ -249,8 +249,8 @@ export const projects: Project[] = [
     layout: "media-right",
     note: "adoption went up!",
     roleDetail: "Product Designer on the office management redesign",
-    complexity: "Three jobs squeezed into one form. Navigation that slowed admins down",
-    approach: "One flow per job, a rebuilt dashboard and clearer handoff to engineering",
+    complexity: "Three tasks squeezed into one form. Navigation that slowed admins down",
+    approach: "One flow per task, a new dashboard and better handoff to engineering",
     scope: ["Office management redesign", "Dashboard architecture and navigation", "Desk and room booking flows", "Design to dev documentation"],
     outcomes: [
       { value: "↑", label: "platform adoption" },
@@ -280,7 +280,7 @@ export const projects: Project[] = [
         mark: "spreadsheets and Slack threads",
         body: [
           "Eden is a workplace platform for **hybrid offices**: desk booking, meeting rooms, visitor access, internal ticketing and deliveries.",
-          "I worked on the **redesign of the office management experience**, with one goal: get more teams to **actually adopt the platform**.",
+          "I worked on the **office management redesign**. The goal was to get more teams **using the platform**.",
         ],
         blocks: [
           {
@@ -295,19 +295,19 @@ export const projects: Project[] = [
       {
         id: "problem",
         title: "Problem",
-        lead: "When the tool didn’t fit, teams quietly stopped using it.",
+        lead: "When the tool didn’t fit, teams stopped using it.",
         mark: "stopped using it",
         body: [
-          "User feedback and internal discussions kept surfacing the same pattern: hybrid schedules were creating problems **the product hadn’t caught up with**. **Adoption stalled.**",
+          "Users and the team kept raising the same issue. Hybrid schedules created problems **the product couldn’t handle yet**. **Adoption stalled.**",
         ],
       },
       {
         id: "complexity",
         title: "Complexity",
-        lead: "One generic form stretched to fit three different jobs.",
-        mark: "three different jobs",
+        lead: "One generic form did the work of three.",
+        mark: "did the work of three",
         body: [
-          "Desk booking, room reservations and visitor access each needed **their own dedicated flow**. On top of that, the dashboard architecture and navigation slowed teams down: admins spent more time **finding the right screen** than managing their office.",
+          "Desk booking, room booking and visitor access each needed **their own flow**. The dashboard and navigation also slowed people down. Admins spent more time **looking for the right screen** than running their office.",
         ],
         blocks: [
           {
@@ -316,34 +316,34 @@ export const projects: Project[] = [
               { src: eden("room-reservation.png"), alt: "Eden room reservation", width: 452, height: 512, fit: "contain" },
               { src: eden("visitor-management.png"), alt: "Eden visitor management", width: 592, height: 478, fit: "contain" },
             ],
-            caption: "one flow per job, not one form for everything",
+            caption: "one flow for each task",
           },
         ],
       },
       {
         id: "thinking",
         title: "Thinking",
-        lead: "Give each job its own flow, then rebuild the structure around it.",
+        lead: "Give each task its own flow, then rebuild the structure around it.",
         mark: "its own flow",
         body: [
-          "Start with the most frequent jobs, **desk and room booking**, and make each one obvious on its own. Then fix the **dashboard architecture and navigation** so admins land in the right place without searching.",
+          "Start with what people do most, **desk and room booking**, and make each one obvious. Then fix the **dashboard and navigation** so admins land in the right place.",
         ],
       },
       {
         id: "design",
         title: "Design",
-        lead: "Features stopped stalling in handoff.",
-        mark: "stalling in handoff",
+        lead: "Features stopped getting stuck in handoff.",
+        mark: "stuck in handoff",
         body: [
-          "Alongside the flows, I pushed to strengthen **collaboration and documentation** between design and development, so features started **shipping faster** instead of waiting on clarifications.",
+          "I also pushed for better **collaboration and documentation** between design and engineering, so features **shipped faster** with fewer questions back and forth.",
         ],
       },
       {
         id: "result",
         title: "Result",
-        lead: "Higher platform adoption and less operational time for the teams using it every day.",
+        lead: "More teams used the platform and spent less time on daily office work.",
         body: [
-          "The redesign **increased platform adoption**. The rebuilt dashboard and navigation **cut down operational time** for daily users.",
+          "The redesign **increased adoption**. The new dashboard and navigation **saved time** for the people using it every day.",
         ],
         blocks: [
           { kind: "shipped", items: ["Internal ticketing", "Desk booking", "Deliveries"] },
