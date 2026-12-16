@@ -155,3 +155,33 @@ export function Drift({
     </motion.div>
   );
 }
+
+/**
+ * Text that lights up from faint to full ink as it moves up the screen, tied to scroll (it dims again if you scroll back).
+ * Uses a JS copy of the progress so motion keeps it off the native scroll timeline.
+ */
+export function ScrollFade({ children, className, as = "p" }: { children: ReactNode; className?: string; as?: "p" | "div" }) {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.95", "start 0.55"] });
+  const p = useTransform(scrollYProgress, (v) => v);
+  const opacity = useTransform(p, [0, 1], [0.16, 1]);
+  const Tag = motion[as];
+  return (
+    <Tag ref={ref as never} className={className} style={{ opacity }}>
+      {children}
+    </Tag>
+  );
+}
+
+/** A picture that grows to full size as it scrolls into view. */
+export function ScrollGrow({ children, className }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.3"] });
+  const p = useTransform(scrollYProgress, (v) => v);
+  const scale = useTransform(p, [0, 1], [0.86, 1]);
+  return (
+    <motion.div ref={ref} className={className} style={{ scale, transformOrigin: "50% 0%" }}>
+      {children}
+    </motion.div>
+  );
+}

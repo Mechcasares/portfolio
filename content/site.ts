@@ -30,6 +30,12 @@ export const site = {
     words: ["workplace", "retail AI", "complicated"],
     supporting:
       "Hi, I’m Mercedes. I take products with too many rules and make them **easy to use**. Nobody reads the manual anyway.",
+    // Revealed word by word on scroll, right after the hero
+    messages: [
+      "Hi, I’m Mercedes.",
+      "I take products with too many rules and make them **easy to use**.",
+      "Nobody reads the manual anyway.",
+    ],
   },
 
   obvious: {

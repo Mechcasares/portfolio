@@ -2074,3 +2074,23 @@ body::before { opacity: 0.5; background-size: cover; filter: grayscale(1); }
 
 /* Accessibility: every text color passes WCAG AA (4.5:1) on paper */
 :root { --muted: #57554f; --faint: #6c6963; }
+
+/* Manifesto: pinned while you scroll, words light up one by one */
+.manifesto { position: relative; height: 260vh; }
+.manifesto.is-static { height: auto; }
+.mf-pin { position: sticky; top: 0; min-height: 100vh; display: flex; align-items: center; }
+.manifesto.is-static .mf-pin { position: static; min-height: 0; padding-block: clamp(64px, 10vw, 140px); }
+.mf-text {
+  max-width: 20ch;
+  font-family: var(--font-serif);
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  font-weight: 500;
+  font-size: clamp(2.1rem, 5.2vw, 5rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.mf-line + .mf-line { margin-top: 0.45em; }
+.mf-word { display: inline-block; margin-right: 0.24em; }
+.mf-key { background: linear-gradient(var(--hl-yellow), var(--hl-yellow)) 0 92% / 100% 0.16em no-repeat; }
+@media (prefers-reduced-motion: reduce) { .story-summary, .about-text p, .obvious-text p { opacity: 1 !important; } }

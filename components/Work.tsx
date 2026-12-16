@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { projects, type Project } from "@/content/projects";
-import { Drift, Enter, ParallaxMedia, Reveal } from "./motion";
+import { Drift, Enter, ParallaxMedia, Reveal, ScrollFade, ScrollGrow } from "./motion";
 import { roughArrow } from "@/lib/rough";
 import { Visual } from "./Visual";
 import { Rich } from "./Rich";
@@ -73,14 +73,14 @@ function FeatureStory({ p }: { p: Project }) {
             <Tags tags={p.tags} />
           </div>
         </Reveal>
-        <div className="story-cover">
+        <ScrollGrow className="story-cover">
           <Badges p={p} />
           <ParallaxMedia className="ratio-16-9">
             <Visual image={p.cover} priority sizes="(min-width: 1440px) 1344px, 100vw" />
           </ParallaxMedia>
-        </div>
+        </ScrollGrow>
         <Reveal className="grid story-foot">
-          <p className="story-summary"><Rich text={p.summary} /></p>
+          <ScrollFade className="story-summary"><Rich text={p.summary} /></ScrollFade>
           <div className="story-foot-cta">
             <Cta />
           </div>
@@ -98,14 +98,16 @@ function SideStory({ p }: { p: Project }) {
         <div className="grid story-body">
           <Reveal className="story-media story-cover" y={32}>
             <Badges p={p} />
-            <ParallaxMedia className="ratio-16-9">
-              <Visual image={p.cover} sizes="(min-width: 720px) 66vw, 100vw" />
-            </ParallaxMedia>
+            <ScrollGrow>
+              <ParallaxMedia className="ratio-16-9">
+                <Visual image={p.cover} sizes="(min-width: 720px) 66vw, 100vw" />
+              </ParallaxMedia>
+            </ScrollGrow>
           </Reveal>
           <Drift className="story-text" distance={28}>
             <span className="mono story-index">{p.index} / {p.category}</span>
             <Title p={p} />
-            <p className="story-summary"><Rich text={p.summary} /></p>
+            <ScrollFade className="story-summary"><Rich text={p.summary} /></ScrollFade>
             <Tags tags={p.tags} />
             <div style={{ marginTop: 8 }}><Cta /></div>
           </Drift>

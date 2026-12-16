@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { site } from "@/content/site";
 import { Arrow, Circled, Note, PenFrame } from "./hand";
-import { Reveal } from "./motion";
+import { Reveal, ScrollFade } from "./motion";
 import { Rich } from "./Rich";
 import { Path } from "./Path";
 
@@ -28,7 +28,7 @@ export function About() {
         <div className="about-card">
           <Reveal className="about-body">
             {site.about.body.map((b) => (
-              <p key={b.slice(0, 24)}><Rich text={b} /></p>
+              <ScrollFade key={b.slice(0, 24)}><Rich text={b} /></ScrollFade>
             ))}
           </Reveal>
           <Reveal className="about-more">

@@ -1,7 +1,7 @@
 "use client";
 
 import { site } from "@/content/site";
-import { Reveal } from "./motion";
+import { Reveal, ScrollFade } from "./motion";
 import { Rich } from "./Rich";
 import { DoodleIcon } from "./DoodleIcon";
 
@@ -16,7 +16,7 @@ export function Obvious() {
       <div className="obvious-grid">
         <Reveal className="obvious-text">
           <h3>{o.title}</h3>
-          <p><Rich text={o.body} /></p>
+          <ScrollFade><Rich text={o.body} /></ScrollFade>
         </Reveal>
         <ul className="obvious-items">
           {o.items.map((it, i) => (
