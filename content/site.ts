@@ -25,6 +25,8 @@ export const site = {
   links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/mercedescasares" }],
 
   hero: {
+    // Small line above the title: what I do and where. The name and company come in the intro below.
+    eyebrow: "Product designer in Buenos Aires",
     title: "I untangle *crypto* products",
     // The word walks through real work (Ping, Eden, CFY) and stops on the last one
     words: ["workplace", "retail AI", "complicated"],
@@ -32,7 +34,7 @@ export const site = {
       "Hi, I’m Mercedes. I take products with too many rules and make them **easy to use**. Nobody reads the manual anyway.",
     // Revealed word by word on scroll, right after the hero
     messages: [
-      "Hi, I’m Mercedes.",
+      "Hi, I’m Mercedes, Staff Product Designer at Curated For You.",
       "I take products with too many rules and make them **easy to use**.",
       "Nobody reads the manual anyway.",
     ],

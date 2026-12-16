@@ -2103,3 +2103,5 @@ body::before { opacity: 0.5; background-size: cover; filter: grayscale(1); }
 
 /* Intro sits right under the hero and reveals in less scroll */
 .manifesto { height: 190vh; margin-top: clamp(-120px, -8vw, -40px); }
+.hero-role-text { color: var(--ink); font-weight: 500; }
+.mf-joined { margin-right: 0; padding-right: 0.24em; }
