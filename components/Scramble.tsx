@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 
 /** One word that changes a few times: it is wiped out and the next one is written in, underlined. It stops on the last word. */
 type Phase = "shown" | "erase" | "write";
-function CyclingWord({ words, className = "", hold = 2200 }: { words: string[]; className?: string; hold?: number }) {
+function CyclingWord({ words, className = "", hold = 1300 }: { words: string[]; className?: string; hold?: number }) {
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState<Phase>("shown");
 
@@ -23,11 +23,11 @@ function CyclingWord({ words, className = "", hold = 2200 }: { words: string[]; 
     const cycle = () => {
       if (document.hidden) return wait(hold, cycle);
       setPhase("erase");
-      wait(450, () => {
+      wait(320, () => {
         cur += 1;
         setI(cur);
         setPhase("write");
-        wait(1000, () => {
+        wait(700, () => {
           setPhase("shown");
           if (cur < words.length - 1) wait(hold, cycle);
         });
@@ -53,9 +53,22 @@ export function ScrambleTitle({ text, words }: { text: string; words: string[] }
     <span className="scr-title">
       <span className="sr-only">{plain}</span>
       <span aria-hidden="true">
-        {parts.map((p, i) =>
-          p.startsWith("*") ? <CyclingWord key={i} words={[p.slice(1, -1), ...words]} className="word--hand" /> : <span key={i}>{p}</span>,
-        )}
+        {(() => {
+          // Every word lights up from faint to ink on load, one after the other, like the intro below.
+          let n = 0;
+          const lit = (k: number) => ({ animationDelay: `${0.15 + k * 0.09}s` });
+          return parts.map((p, i) =>
+            p.startsWith("*") ? (
+              <span key={i} className="lit lit--block" style={lit(n++)}>
+                <CyclingWord words={[p.slice(1, -1), ...words]} className="word--hand" />
+              </span>
+            ) : (
+              p.split(/(\s+)/).map((w, j) =>
+                /^\s*$/.test(w) ? w : <span key={`${i}-${j}`} className="lit" style={lit(n++)}>{w}</span>,
+              )
+            ),
+          );
+        })()}
       </span>
     </span>
   );

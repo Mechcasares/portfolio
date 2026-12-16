@@ -20,14 +20,6 @@ export function Hero() {
       </h1>
       <Tangle delay={0.8} />
 
-      <div className="grid hero-bottom">
-        <Enter delay={0.95} className="hero-cue mono">
-          <a href="#work" style={{ display: "inline-flex", gap: 12, alignItems: "center" }} className="hero-cue">
-            <span className="arrow" aria-hidden="true">↓</span>
-            Selected work
-          </a>
-        </Enter>
-      </div>
     </section>
   );
 }
